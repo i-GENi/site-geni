@@ -519,3 +519,6 @@ main > section.band:not(.papel):not(.vermelho):not(.ouro) + section.band:not(.pa
   .menu .painel a:hover { background: var(--linha); }
   .menu .painel .btn { justify-content: center; margin-top: 8px; }
 }
+/* peças: quatro por linha até o celular, para não virarem blocos gigantes */
+@media (max-width: 980px) { .pecas { grid-template-columns: repeat(4, minmax(0, 1fr)); } .peca > span { font-size: 15px; } }
+@media (max-width: 640px) { .pecas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
