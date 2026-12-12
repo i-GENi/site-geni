@@ -6,7 +6,7 @@ import {
 } from "@/lib/data";
 import { t, href, ROTAS, ASSUNTOS } from "@/content/ui";
 import type { Institucional } from "@/content/institucional";
-import { Topo, Rodape, Faixa, Foto, Texto, CardProjeto, CardNoticia, CardPesquisa, Vazio } from "@/components/ui";
+import { Topo, Rodape, Faixa, Foto, Texto, CardProjeto, CardNoticia, CardPesquisa, Vazio, Modulo, LinhaViva, type Cor } from "@/components/ui";
 import { FiltroProjetos, FormContato } from "@/components/client";
 
 /* ---------- moldura ---------- */
@@ -24,7 +24,8 @@ async function Shell({ lang, path, children }: { lang: Lang; path: string; child
 
 function Cabecalho({ titulo, lead }: { titulo: string; lead?: string }) {
   return (
-    <section className="cab">
+    <section className="cab com-arte">
+      <LinhaViva estatica className="cab-arte" />
       <div className="wrap">
         <h1 className="h1">{titulo}</h1>
         {lead && <p className="lead">{lead}</p>}
@@ -34,6 +35,29 @@ function Cabecalho({ titulo, lead }: { titulo: string; lead?: string }) {
 }
 
 const L = (v: { pt: string; en: string }, lang: Lang) => (lang === "en" ? v.en || v.pt : v.pt);
+
+/* Peças de número: cada dado ocupa um módulo da faixa, alternando ∩ e ∪ como no manual. */
+const PECAS: { forma: "arco" | "u"; cor: Cor }[] = [
+  { forma: "arco", cor: "vermelho" }, { forma: "u", cor: "ouro" }, { forma: "arco", cor: "laranja" }, { forma: "u", cor: "petroleo" },
+];
+function Pecas({ itens }: { itens: { valor: string; rotulo: string }[] }) {
+  return (
+    <div className="pecas">
+      {itens.map((it, i) => {
+        const p = PECAS[i % PECAS.length];
+        return (
+          <div className={`peca ${p.forma} ${p.cor}`} key={i}>
+            <div className="peca-forma">
+              <Modulo forma={p.forma} cor={p.cor} linhas={false} />
+              <b>{it.valor}</b>
+            </div>
+            {it.rotulo && <span>{it.rotulo}</span>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /* ---------- início ---------- */
 
@@ -57,7 +81,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
             </div>
           </div>
           <div className="hero-arte" aria-hidden="true">
-            <img src="/marca/grafismo-linha-transparente.svg" alt="" />
+            <LinhaViva />
           </div>
         </div>
       </section>
@@ -77,17 +101,10 @@ export async function Inicio({ lang }: { lang: Lang }) {
       </section>
 
       {kpis.length > 0 && (
-        <section className="band vermelho" aria-labelledby="impacto">
+        <section className="band" aria-labelledby="impacto">
           <div className="wrap">
             <h2 className="h2" id="impacto">{t("impacto", lang)}</h2>
-            <div className="kpis">
-              {kpis.map((k) => (
-                <div className="kpi" key={k._id}>
-                  <b>{k.value}</b>
-                  <span>{(lang === "en" ? k.labelEng || k.label : k.label)?.trim()}</span>
-                </div>
-              ))}
-            </div>
+            <Pecas itens={kpis.map((k) => ({ valor: k.value, rotulo: ((lang === "en" ? k.labelEng || k.label : k.label) || "").trim() }))} />
           </div>
         </section>
       )}
@@ -96,7 +113,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-top">
             <h2 className="h2">{t("comoAtuamos", lang)}</h2>
-            <Link className="mais" href={href(lang, ROTAS.comoAtuamos)}>{t("verTodos", lang)} →</Link>
+            <Link className="mais" href={href(lang, ROTAS.comoAtuamos)}>{t("verTodos", lang)}</Link>
           </div>
           <Eixos inst={inst} lang={lang} />
         </div>
@@ -106,7 +123,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
         <div className="wrap">
           <div className="sec-top">
             <h2 className="h2">{t("projetos", lang)}</h2>
-            <Link className="mais" href={href(lang, ROTAS.projetos)}>{t("verTodos", lang)} →</Link>
+            <Link className="mais" href={href(lang, ROTAS.projetos)}>{t("verTodos", lang)}</Link>
           </div>
           <div className="grade">
             {projetos.slice(0, 3).map((p) => <CardProjeto key={p._id} p={p} lang={lang} cats={cats} />)}
@@ -119,7 +136,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="sec-top">
               <h2 className="h2">{t("ultimasNoticias", lang)}</h2>
-              <Link className="mais" href={href(lang, ROTAS.noticias)}>{t("verTodas", lang)} →</Link>
+              <Link className="mais" href={href(lang, ROTAS.noticias)}>{t("verTodas", lang)}</Link>
             </div>
             <div className="trilho">
               {posts.slice(0, 12).map((p) => <CardNoticia key={p._id} p={p} lang={lang} />)}
@@ -133,7 +150,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
           <div className="wrap">
             <div className="sec-top">
               <h2 className="h2">{t("publicacoes", lang)}</h2>
-              <Link className="mais" href={href(lang, ROTAS.pesquisa)}>{t("verTodas", lang)} →</Link>
+              <Link className="mais" href={href(lang, ROTAS.pesquisa)}>{t("verTodas", lang)}</Link>
             </div>
             <div className="pesq">
               {pesquisas.slice(0, 4).map((r) => <CardPesquisa key={r._id} r={r} lang={lang} />)}
@@ -148,12 +165,14 @@ export async function Inicio({ lang }: { lang: Lang }) {
 }
 
 function Eixos({ inst, lang }: { inst: Institucional; lang: Lang }) {
-  const simb = ["/marca/simbolo-vermelho.svg", "/marca/simbolo-contorno-vermelho.svg", "/marca/simbolo-contorno-ouro.svg"];
+  const pecas: { forma: "arco" | "u" | "canto"; cor: Cor }[] = [
+    { forma: "arco", cor: "vermelho" }, { forma: "canto", cor: "ouro" }, { forma: "u", cor: "laranja" },
+  ];
   return (
     <div className="eixos">
       {inst.eixos.map((e, i) => (
         <article className="eixo" key={i}>
-          <img className="n" src={simb[i % 3]} alt="" aria-hidden="true" />
+          <Modulo className="n" {...pecas[i % 3]} />
           <h3 className="h3">{L(e.titulo, lang)}</h3>
           <p>{L(e.texto, lang)}</p>
         </article>
@@ -164,16 +183,18 @@ function Eixos({ inst, lang }: { inst: Institucional; lang: Lang }) {
 
 function Chamada({ lang, inst }: { lang: Lang; inst: Institucional }) {
   return (
-    <section className="band ouro">
-      <div className="wrap chamada">
-        <div>
+    <section className="assinatura">
+      <Faixa tipo="topo" />
+      <div className="wrap assinatura-grid">
+        <div className="assinatura-txt">
           <h2 className="h2">{t("apoie", lang)}</h2>
           <p className="lead">{L(inst.apoieTexto, lang)}</p>
-        </div>
-        <div className="btns">
-          <Link className="btn preto" href={href(lang, ROTAS.contato)}>{t("faleConosco", lang)}</Link>
+          <div className="btns">
+            <Link className="btn ouro" href={href(lang, ROTAS.contato)}>{t("faleConosco", lang)}</Link>
+          </div>
         </div>
       </div>
+      <img className="assinatura-arte" src="/marca/grafismo-sobreposicao.svg" alt="" aria-hidden="true" />
     </section>
   );
 }
@@ -200,7 +221,7 @@ export async function QuemSomos({ lang }: { lang: Lang }) {
           <h2 className="h2">{t("objetivos", lang)}</h2>
           <ul className="objetivos">
             {inst.objetivos.map((o, i) => (
-              <li key={i}><img src="/marca/simbolo-vermelho.svg" alt="" aria-hidden="true" />{L(o, lang)}</li>
+              <li key={i}><Modulo {...([{ forma: "arco", cor: "vermelho" }, { forma: "u", cor: "ouro" }, { forma: "canto", cor: "laranja" }, { forma: "arco", cor: "petroleo" }, { forma: "u", cor: "vermelho" }] as const)[i % 5]} />{L(o, lang)}</li>
             ))}
           </ul>
         </div>
@@ -286,7 +307,7 @@ export async function ComoAtuamos({ lang }: { lang: Lang }) {
             <h2 className="h2">{L(inst.metodoTitulo, lang)}</h2>
             <p className="lead">{L(inst.metodoTexto, lang)}</p>
           </div>
-          <div className="arte-linha" aria-hidden="true"><img src="/marca/grafismo-linha-transparente.svg" alt="" /></div>
+          <div className="arte-modulos" aria-hidden="true"><img src="/marca/grafismo-modulos.svg" alt="" /></div>
         </div>
       </section>
       <section className="band vermelho">
@@ -388,10 +409,10 @@ export async function ProjetoDetalhe({ lang, slug }: { lang: Lang; slug: string 
         </section>
       )}
       {impactos.length > 0 && (
-        <section className="band ouro">
+        <section className="band">
           <div className="wrap">
             <h2 className="h2">{t("impacto", lang)}</h2>
-            <div className="impactos">{impactos.map((m, i) => <div key={i}><b>{m.v}</b><span>{m.l}</span></div>)}</div>
+            <Pecas itens={impactos.map((m) => ({ valor: m.v, rotulo: m.l }))} />
           </div>
         </section>
       )}
@@ -510,7 +531,7 @@ export async function Apoie({ lang }: { lang: Lang }) {
       <section className="band tight" style={{ paddingTop: 0 }}>
         <div className="wrap duas">
           <Canais inst={inst} lang={lang} />
-          <div className="arte-linha" aria-hidden="true"><img src="/marca/grafismo-linha-transparente.svg" alt="" /></div>
+          <div className="arte-modulos" aria-hidden="true"><img src="/marca/grafismo-modulos.svg" alt="" /></div>
         </div>
       </section>
     </Shell>

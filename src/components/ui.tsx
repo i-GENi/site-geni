@@ -6,6 +6,7 @@ import {
 } from "@/lib/data";
 import { t, href, ROTAS, type UIKey } from "@/content/ui";
 import type { Institucional } from "@/content/institucional";
+import { LINHA } from "@/content/grafismos";
 
 /* ---------- marca ---------- */
 
@@ -14,6 +15,55 @@ export function Faixa({ tipo = "topo" }: { tipo?: "topo" | "base" | "fina" }) {
     <div className="faixa-borda" aria-hidden="true">
       <img className="faixa" src={`/marca/faixa-${tipo}.svg`} alt="" />
     </div>
+  );
+}
+
+/* ---------- módulos (peças da faixa e do grafismo de módulos) ----------
+   Cada módulo é um quadrado com arco: "arco" (∩), "u" (∪) ou "canto" (quarto de círculo).
+   Os arcos internos repetem o desenho das peças do manual. */
+
+export type Cor = "vermelho" | "ouro" | "laranja" | "petroleo" | "preto";
+const HEX: Record<Cor, string> = { vermelho: "#DD0E0E", ouro: "#F0A900", laranja: "#E64419", petroleo: "#3D8280", preto: "#151213" };
+
+export function Modulo({ forma = "arco", cor = "vermelho", linhas = true, className = "" }: {
+  forma?: "arco" | "u" | "canto"; cor?: Cor; linhas?: boolean; className?: string;
+}) {
+  const traco = cor === "ouro" ? "#151213" : "#FFFFFF";
+  const corpo =
+    forma === "canto"
+      ? "M0 136V68A68 68 0 0 1 68 0H136V136Z"
+      : "M0 136V68A68 68 0 0 1 136 68V136Z";
+  return (
+    <svg className={`modulo ${className}`} viewBox="0 0 136 136" aria-hidden="true" focusable="false"
+      style={forma === "u" ? { transform: "rotate(180deg)" } : undefined}>
+      <path d={corpo} fill={HEX[cor]} />
+      {linhas && forma !== "canto" && (
+        <g fill="none" stroke={traco} strokeWidth="11.5" opacity={cor === "ouro" ? 0.16 : 0.28}>
+          <path d="M19 136V68A49 49 0 0 1 117 68V136" />
+          <path d="M42 136V68A26 26 0 0 1 94 68V136" />
+        </g>
+      )}
+      {linhas && forma === "canto" && (
+        <g fill="none" stroke={traco} strokeWidth="11.5" opacity={cor === "ouro" ? 0.16 : 0.28}>
+          <path d="M19 136V68A49 49 0 0 1 68 19H136" />
+          <path d="M42 136V68A26 26 0 0 1 68 42H136" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+/* ---------- o fio: G em contorno que se desenha na abertura ---------- */
+
+export function LinhaViva({ className = "", estatica = false }: { className?: string; estatica?: boolean }) {
+  return (
+    <svg className={`linha-viva ${estatica ? "estatica" : ""} ${className}`} viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      {LINHA.map((p, i) => (
+        <path key={i} transform={p.t} d={p.d} pathLength={1} fill="none"
+          stroke={p.c === "#FFFFFF" ? "#DD0E0E" : p.c} strokeWidth={p.w * 1.6} strokeLinejoin="round"
+          opacity={p.c === "#FFFFFF" ? 0.45 : p.o} style={{ ["--i" as string]: i }} />
+      ))}
+    </svg>
   );
 }
 
