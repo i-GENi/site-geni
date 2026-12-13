@@ -5,6 +5,13 @@
 export type T = { pt: string; en: string };
 export type Marco = { ano: string; texto: T };
 export type Eixo = { titulo: T; texto: T };
+export type Passo = { ano: string; titulo: T; texto: T };
+export type Numero = { valor: string; rotulo: T };
+export type Depoimento = { texto: T; nome: string; cargo: T };
+export type Agenda = { quando: string; titulo: string; local: string; texto: T };
+export type Midia = { data: string; titulo: string; veiculo: string; url: string };
+export type Parceiro = { nome: string; sigla?: string; url?: string; logo?: { asset?: { _ref: string } } };
+export type GrupoParceiros = { grupo: T; itens: Parceiro[] };
 
 export type Institucional = {
   heroTitulo: T;
@@ -27,6 +34,17 @@ export type Institucional = {
   metodoTexto: T;
   reguaTexto: T;
   apoieTexto: T;
+  novaFaseTitulo: T;
+  novaFaseTexto: T;
+  linhaDoTempo: Passo[];
+  numerosPrincipais: Numero[];
+  numeros: Numero[];
+  porQue: Eixo[];
+  reguaEixos: T[];
+  depoimentos: Depoimento[];
+  agenda: Agenda[];
+  naMidia: Midia[];
+  parcerias: GrupoParceiros[];
   email: string;
   whatsapp: string;
   instagram: string;
@@ -37,16 +55,16 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
   heroTitulo: { pt: "Gênero e raça no centro", en: "Gender and race at the centre" },
   heroDestaque: { pt: "das políticas públicas", en: "of public policy" },
   heroTexto: {
-    pt: "Somos uma organização dirigida por mulheres negras. Trabalhamos por dentro do Estado para que a política para mulheres chegue, de fato, às mulheres negras, e para que governos deixem de reproduzir o racismo e o sexismo que deveriam enfrentar.",
-    en: "We are an organisation led by Black women. We work inside government so that policies for women actually reach Black women, and so that the State stops reproducing the racism and sexism it is meant to confront.",
+    pt: "Somos uma organização dirigida por mulheres negras. Trabalhamos por dentro do Estado para que a política para mulheres chegue e para que governos deixem de reproduzir o racismo e o sexismo que deveriam enfrentar.",
+    en: "We are an organisation led by Black women. We work inside government so that policies for women reach them, and so that the State stops reproducing the racism and sexism it is meant to confront.",
   },
   racaTitulo: {
     pt: "Por que raça vem primeiro",
     en: "Why race comes first",
   },
   racaTexto: {
-    pt: "A desigualdade de gênero no Brasil tem cor. Uma política para mulheres que não olha para raça tende a chegar primeiro a quem já estava mais perto do Estado. Por isso, no GENi, raça não é um recorte acrescentado no fim: é o ponto de partida de cada diagnóstico, de cada formação e de cada plano que construímos com governos e territórios.",
-    en: "Gender inequality in Brazil has a colour. A policy for women that ignores race tends to reach first those who were already closest to the State. That is why, at GENi, race is not a lens added at the end: it is where every assessment, every training and every plan we build with governments and communities begins.",
+    pt: "A desigualdade de gênero no Brasil tem cor. Uma política para mulheres que não olha para raça tende a chegar primeiro a quem já estava mais perto do Estado. Por isso, no GENi, raça não é um recorte acrescentado no fim, e sim o ponto de partida de cada diagnóstico, de cada formação e de cada plano que construímos com governos e territórios.",
+    en: "Gender inequality in Brazil has a colour. A policy for women that ignores race tends to reach first those who were already closest to the State. That is why, at GENi, race is not a lens added at the end, it is where every assessment, every training and every plan we build with governments and communities begins.",
   },
   racaDadoValor: "65,1%",
   racaDadoLegenda: {
@@ -58,8 +76,8 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     en: "Source: 20th Brazilian Public Security Yearbook, Brazilian Public Security Forum, 2026.",
   },
   quemSomosIntro: {
-    pt: "GENi vem de Gênero e Interseccionalidades. Nascemos em 2023 de uma convicção: não existe democracia plena enquanto o Estado distribui direitos de acordo com a cor e o gênero de quem os reivindica. Somos uma organização dirigida por mulheres negras, cientistas políticas, que une pesquisa e prática para fortalecer as instituições que fazem a política para mulheres acontecer.",
-    en: "GENi stands for Gender and Intersectionalities. We were founded in 2023 on a conviction: there is no full democracy while the State grants rights according to the race and gender of those who claim them. We are an organisation led by Black women political scientists, joining research and practice to strengthen the institutions that make policies for women happen.",
+    pt: "GENi vem de Gênero e Interseccionalidades. Nascemos em 2023 da convicção de que não existe democracia plena enquanto o Estado distribui direitos de acordo com a cor e o gênero de quem os reivindica. Somos uma organização dirigida por mulheres negras, politólogas, que une pesquisa e prática para fortalecer as instituições que fazem a política para mulheres acontecer.",
+    en: "GENi stands for Gender and Intersectionalities. We were founded in 2023 on a conviction there is no full democracy while the State grants rights according to the race and gender of those who claim them. We are an organisation led by Black women political scientists, joining research and practice to strengthen the institutions that make policies for women happen.",
   },
   missao: {
     pt: "Fazer com que o Estado deixe de reproduzir as desigualdades que deveria enfrentar e que a política para mulheres alcance, de fato, as mulheres negras. Atuamos nos dois lados dessa ponte: dentro do Estado, fortalecendo os organismos de políticas para mulheres de governos estaduais e municipais; nos territórios, apoiando lideranças de movimentos sociais e de base, sobretudo de mulheres negras. Entre os dois, criamos espaços de decisão conjunta e levamos a realidade dos territórios aos planos e ao orçamento públicos.",
@@ -138,6 +156,105 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     pt: "O GENi é uma organização sem fins lucrativos. Buscamos parcerias com fundações, organismos de cooperação, empresas e governos que queiram colocar gênero e raça no centro das políticas públicas. Fale com a gente para construir uma parceria.",
     en: "GENi is a non-profit organisation. We seek partnerships with foundations, cooperation agencies, companies and governments that want to place gender and race at the centre of public policy. Get in touch to build a partnership.",
   },
+  novaFaseTitulo: { pt: "Duas mulheres negras à frente do GENi", en: "Two Black women leading GENi" },
+  novaFaseTexto: {
+    pt: "Em 2026, o GENi entra em uma nova fase, dirigido por suas cofundadoras Carla Rosário e Ana Luísa Machado. O trabalho continua: fortalecer as políticas para as mulheres junto a governos estaduais e municipais, agora com *gênero e raça no centro* de tudo o que fazemos.",
+    en: "In 2026, GENi enters a new phase, led by its co-founders Carla Rosário and Ana Luísa Machado. The work goes on: strengthening policies for women alongside state and municipal governments, now with *gender and race at the centre* of everything we do.",
+  },
+  linhaDoTempo: [
+    { ano: "2023", titulo: { pt: "O GENi nasce", en: "GENi is born" }, texto: { pt: "Com o Mapa do Acolhimento, criamos o Programa de Fortalecimento Institucional e Sustentável para a Justiça de Gênero e começamos o piloto Alagoas por Elas com a Secretaria da Mulher de Alagoas.", en: "With Mapa do Acolhimento, we create the Institutional Strengthening Programme for Gender Justice and start the Alagoas por Elas pilot with the Alagoas Women's Secretariat." } },
+    { ano: "2023", titulo: { pt: "Um fórum para as gestoras", en: "A forum for women managers" }, texto: { pt: "Apoiamos a criação do Fórum Estadual de Organismos de Políticas para Mulheres de Alagoas, lançado com mais de 300 mulheres de governos e da sociedade civil e institucionalizado em 2024.", en: "We support the creation of the Alagoas State Forum of Women's Policy Bodies, launched with more than 300 women from government and civil society and made permanent in 2024." } },
+    { ano: "2024", titulo: { pt: "Fortalece Elas", en: "Fortalece Elas" }, texto: { pt: "Primeira turma do curso, com J-PAL, INESC e Mapa do Acolhimento: mais de 60 gestoras de 15 organismos municipais, em territórios onde vivem mais de 800 mil mulheres.", en: "First cohort of the course, with J-PAL, INESC and Mapa do Acolhimento: more than 60 managers from 15 municipal bodies, in territories home to more than 800,000 women." } },
+    { ano: "2024", titulo: { pt: "Um plano estadual construído com as mulheres", en: "A state plan built with women" }, texto: { pt: "Apoiamos tecnicamente o Plano Estadual de Políticas para as Mulheres de Alagoas, instituído por decreto, com escutas a mulheres negras, quilombolas, ciganas, de terreiro e indígenas. Recebemos Menção Honrosa do Governo de Alagoas.", en: "We provide technical support to the Alagoas State Plan for Women's Policies, established by decree, with listening sessions with Black, quilombola, Romani, terreiro and Indigenous women. GENi receives an Honourable Mention from the Alagoas government." } },
+    { ano: "2024", titulo: { pt: "Sergipe e Rio Grande do Norte", en: "Sergipe and Rio Grande do Norte" }, texto: { pt: "O programa chega a dois novos estados, com diagnósticos de maturidade institucional, o Fortalece Elas e o apoio aos fóruns estaduais.", en: "The programme reaches two new states, with institutional maturity assessments, Fortalece Elas and support for the state forums." } },
+    { ano: "2025", titulo: { pt: "Cinco estados do Nordeste", en: "Five Northeastern states" }, texto: { pt: "Piauí e Paraíba entram no programa. Em Alagoas, os organismos de políticas para mulheres passam de 18 para 44, o Estado institui a Política Alagoas Lilás e ganha o Plano Decenal de Enfrentamento aos Feminicídios, que ajudamos a elaborar.", en: "Piauí and Paraíba join the programme. In Alagoas, women's policy bodies grow from 18 to 44, the State establishes the Alagoas Lilás Policy and adopts the Ten-Year Plan to Confront Femicide, which we helped draft." } },
+    { ano: "2025", titulo: { pt: "Mulheres das águas", en: "Women of the waters" }, texto: { pt: "Com a Rede de Mulheres Pescadoras da Costa dos Corais, levamos gênero e clima à 19ª Conferência Internacional sobre Adaptação Baseada na Comunidade e apoiamos o planejamento estratégico da Rede.", en: "With the Costa dos Corais Women Fishers Network, we take gender and climate to the 19th International Conference on Community-Based Adaptation and support the Network's strategic planning." } },
+    { ano: "2025", titulo: { pt: "Marcha das Mulheres Negras", en: "Black Women's March" }, texto: { pt: "Compomos a mesa de lançamento do Comitê de Enfrentamento à Violência de Gênero e Raça da Marcha e marchamos em Brasília.", en: "We join the launch of the March's Committee against Gender and Racial Violence and march in Brasília." } },
+    { ano: "2026", titulo: { pt: "Nova fase", en: "A new phase" }, texto: { pt: "Duas mulheres negras à frente do GENi. Gênero e raça no centro das políticas públicas.", en: "Two Black women leading GENi. Gender and race at the centre of public policy." } },
+  ],
+  numerosPrincipais: [
+    { valor: "+8 mi", rotulo: { pt: "de mulheres e meninas nos estados parceiros, alcançadas pelas políticas que apoiamos", en: "women and girls in partner states, reached by the policies we support" } },
+    { valor: "5", rotulo: { pt: "secretarias estaduais parceiras no Nordeste", en: "partner state secretariats in the Northeast" } },
+    { valor: "152", rotulo: { pt: "municípios diretamente impactados pelo trabalho do GENi", en: "municipalities directly impacted by GENi's work" } },
+    { valor: "446", rotulo: { pt: "gestoras públicas capacitadas", en: "public managers trained" } },
+  ],
+  numeros: [
+    { valor: "131", rotulo: { pt: "mulheres de organizações da sociedade civil capacitadas", en: "women from civil society organisations trained" } },
+    { valor: "24", rotulo: { pt: "formações e oficinas realizadas", en: "trainings and workshops held" } },
+    { valor: "252", rotulo: { pt: "horas de formação ofertadas", en: "hours of training delivered" } },
+    { valor: "+30", rotulo: { pt: "produtos técnicos e materiais formativos", en: "technical products and training materials" } },
+    { valor: "6", rotulo: { pt: "planos e políticas públicas desenvolvidos com apoio do GENi", en: "plans and public policies developed with GENi's support" } },
+    { valor: "+350", rotulo: { pt: "mulheres construindo planos estaduais de políticas para mulheres", en: "women co-designing state plans for women's policies" } },
+    { valor: "20", rotulo: { pt: "parcerias estabelecidas", en: "partnerships established" } },
+    { valor: "31", rotulo: { pt: "participações em eventos nacionais e internacionais", en: "national and international events" } },
+  ],
+  porQue: [
+    { titulo: { pt: "O Estado tem escala", en: "The State has scale" }, texto: { pt: "Só o Estado tem poder, capilaridade e recursos para garantir direitos em grande escala. Os estados onde atuamos somam mais de 8 milhões de mulheres e meninas.", en: "Only the State has the power, reach and resources to guarantee rights at scale. The states where we work are home to more than 8 million women and girls." } },
+    { titulo: { pt: "Por dentro do Estado", en: "From inside the State" }, texto: { pt: "Menos de 10% dos municípios brasileiros têm organismos de políticas para mulheres formalizados (IBGE, Munic 2024). Por isso fortalecemos quem implementa: processos, instrumentos e equipes.", en: "Fewer than 10% of Brazilian municipalities have formal women's policy bodies (IBGE, Munic 2024). So we strengthen those who implement: processes, tools and teams." } },
+    { titulo: { pt: "É no território", en: "It happens in the territory" }, texto: { pt: "É no território que os direitos se concretizam, ou se negam. Enquanto boa parte do terceiro setor olha para o nível federal, nós investimos em estados e municípios.", en: "Rights are made real, or denied, in the territory. While much of the third sector looks to the federal level, we invest in states and municipalities." } },
+    { titulo: { pt: "Não é qualquer política", en: "Not just any policy" }, texto: { pt: "Políticas que ignoram raça, gênero, classe, deficiência, território e sexualidade não alcançam quem mais precisa. As respostas mais potentes surgem quando o Estado constrói com quem está na linha de frente.", en: "Policies that ignore race, gender, class, disability, territory and sexuality miss those who need them most. The strongest responses emerge when the State builds with those on the front line." } },
+  ],
+  reguaEixos: [
+    { pt: "Resiliência institucional", en: "Institutional resilience" },
+    { pt: "Estrutura", en: "Structure" },
+    { pt: "Atuação intersetorial", en: "Cross-sector work" },
+    { pt: "Orçamento", en: "Budget" },
+    { pt: "Monitoramento", en: "Monitoring" },
+    { pt: "Formação técnica", en: "Technical training" },
+    { pt: "Participação política", en: "Political participation" },
+  ],
+  depoimentos: [
+    { nome: "Lidia Moura", cargo: { pt: "Secretária das Mulheres e da Diversidade Humana da Paraíba", en: "Secretary for Women and Human Diversity, Paraíba" }, texto: { pt: "O GENi chega trazendo conhecimento, acúmulo, inteligência estratégica e uma equipe de mulheres valorosas que dão vida ao Instituto.", en: "GENi arrives bringing knowledge, experience, strategic intelligence and a team of remarkable women who bring the Institute to life." } },
+    { nome: "Vera Raposo", cargo: { pt: "Coordenadora da Subsecretaria de Políticas para Mulheres do Rio Grande do Norte", en: "Coordinator, Women's Policy Undersecretariat, Rio Grande do Norte" }, texto: { pt: "Hoje as gestoras se articulam e conversam entre elas. Os organismos de políticas para mulheres do Estado, que quando começamos a parceria eram 14, agora são aproximadamente 25.", en: "Today the managers organise and talk to one another. The state's women's policy bodies, which numbered 14 when the partnership began, are now around 25." } },
+    { nome: "Ana El Kadri", cargo: { pt: "Diretora de Programas do Mapa do Acolhimento", en: "Programme Director, Mapa do Acolhimento" }, texto: { pt: "É um trabalho feito de forma interseccional do início ao fim, com um cuidado muito grande para que o processo seja participativo e traga as comunidades junto.", en: "It is intersectional work from start to finish, with great care for the process to be participatory and to bring communities along." } },
+    { nome: "Anne Kellen", cargo: { pt: "Associação Internacional Maylê Sara Kalí (AMSK) / Projeto DOSTA", en: "Maylê Sara Kalí International Association (AMSK) / DOSTA Project" }, texto: { pt: "Ao atuar com governos e sociedade civil, o GENi abre caminhos para que vozes, por tanto tempo silenciadas, sejam ouvidas na construção de políticas públicas justas.", en: "By working with governments and civil society, GENi opens paths for voices silenced for so long to be heard in building fair public policies." } },
+  ],
+  agenda: [
+    { quando: "2024", titulo: "Festival ABCR", local: "São Paulo", texto: { pt: "Pré-evento da maior conferência de captação de recursos da América Latina.", en: "Pre-event of Latin America's largest fundraising conference." } },
+    { quando: "jul. 2024", titulo: "Incubação de Programas Sociais do J-PAL", local: "Recife", texto: { pt: "Curso para fortalecer a assessoria técnica a governos com políticas baseadas em evidências.", en: "Course to strengthen technical advice to governments on evidence-based policy." } },
+    { quando: "set. 2024", titulo: "Black Women Shaping AfroFutures", local: "Nova York", texto: { pt: "Com centenas de mulheres negras de todo o mundo, em debates sobre justiça econômica, climática e educação antirracista.", en: "With hundreds of Black women from around the world, on economic and climate justice and anti-racist education." } },
+    { quando: "out. 2024", titulo: "Semana de Inovação da ENAP", local: "Brasília", texto: { pt: "Mediamos a mesa sobre design de serviços para mulheres em situação de violência e facilitamos oficina com a Catálise Social.", en: "We chaired a panel on service design for women facing violence and ran a workshop with Catálise Social." } },
+    { quando: "mar. 2025", titulo: "CSW69, Nações Unidas", local: "Nova York", texto: { pt: "Na Comissão sobre a Situação das Mulheres, ligando o trabalho no Brasil às agendas globais.", en: "At the Commission on the Status of Women, linking our work in Brazil to global agendas." } },
+    { quando: "mar. 2025", titulo: "Comunidade de Prática J-PAL LAC", local: "Brasil e México", texto: { pt: "Referência convidada sobre uso de evidências em políticas de gênero.", en: "Invited reference on evidence use in gender policy." } },
+    { quando: "mai. 2025", titulo: "Conecta Latinas", local: "Recife", texto: { pt: "Três dias com mais de 120 iniciativas de fortalecimento democrático a partir das margens.", en: "Three days with more than 120 initiatives strengthening democracy from the margins." } },
+    { quando: "mai. 2025", titulo: "13º Congresso GIFE", local: "Fortaleza", texto: { pt: "Por uma filantropia feminista, antirracista e enraizada em justiça social.", en: "For feminist, anti-racist philanthropy rooted in social justice." } },
+    { quando: "jul. 2025", titulo: "Semana de Políticas Públicas do Insper", local: "São Paulo", texto: { pt: "Painel sobre formação de agentes públicos e evidências com perspectiva interseccional.", en: "Panel on training public servants and intersectional evidence." } },
+    { quando: "ago. 2025", titulo: "Summit Mulher", local: "Maceió", texto: { pt: "Mediamos painel sobre enfrentamento à violência e à desigualdade de gênero.", en: "We chaired a panel on confronting violence and gender inequality." } },
+    { quando: "out. 2025", titulo: "Comitê da Marcha das Mulheres Negras", local: "São Paulo", texto: { pt: "Compomos a mesa de lançamento do Comitê de Enfrentamento à Violência de Gênero e Raça.", en: "We joined the launch of the Committee against Gender and Racial Violence." } },
+    { quando: "nov. 2025", titulo: "Marcha das Mulheres Negras", local: "Brasília", texto: { pt: "Nenhuma política para mulheres se sustenta sem enfrentar o racismo estrutural.", en: "No policy for women holds without confronting structural racism." } },
+  ],
+  naMidia: [
+    { data: "2025-07-11", veiculo: "Governo do Piauí", titulo: "Formação Fortalece Elas debate políticas públicas de cuidado com gestoras municipais do Piauí", url: "https://www.pi.gov.br/formacao-fortalece-elas-debate-politicas-publicas-de-cuidado-com-gestoras-municipais-do-piaui/" },
+    { data: "2025-06-26", veiculo: "Governo do Piauí", titulo: "Sempi realiza curso de formação sobre políticas públicas para equidade de gênero nos municípios", url: "https://www.pi.gov.br/sempi-realiza-curso-de-formacao-sobre-politicas-publicas-para-equidade-de-genero-nos-municipios/" },
+    { data: "2025-06-06", veiculo: "Governo do Piauí", titulo: "Sempi capacita gestoras municipais para promoção da equidade de gênero nas políticas públicas", url: "https://www.pi.gov.br/sempi-capacita-gestoras-municipais-para-promocao-da-equidade-de-genero-nas-politicas-publicas/" },
+    { data: "2025-03-13", veiculo: "Tribuna do Sertão", titulo: "Secretaria da Mulher realiza reuniões de mapeamento para fortalecer Rede de Enfrentamento à Violência", url: "https://www.tribunadosertao.com.br/alagoas/2025/03/13/726019-secretaria-da-mulher-realiza-reunioes-de-mapeamento-para-fortalecer-rede-de-enfrentamento-a-violencia" },
+    { data: "2024-03-03", veiculo: "Eufemea", titulo: "Secretaria da Mulher inicia formação para gestoras municipais sobre políticas públicas de gênero", url: "https://www.eufemea.com/2024/03/secretaria-da-mulher-inicia-formacao-para-gestoras-municipais-sobre-politicas-publicas-de-genero/" },
+  ],
+  parcerias: [
+    { grupo: { pt: "Governos", en: "Governments" }, itens: [
+      { nome: "Secretaria de Estado da Mulher e dos Direitos Humanos de Alagoas", sigla: "SEMUDH · AL" },
+      { nome: "Secretaria das Mulheres, da Juventude, da Igualdade Racial e dos Direitos Humanos do Rio Grande do Norte", sigla: "SEMJIDH · RN" },
+      { nome: "Secretaria de Estado de Políticas para as Mulheres de Sergipe", sigla: "SPM · SE" },
+      { nome: "Secretaria de Estado das Mulheres do Piauí", sigla: "SEMPI · PI" },
+      { nome: "Secretaria da Mulher e da Diversidade Humana da Paraíba", sigla: "SEMDH · PB" },
+    ] },
+    { grupo: { pt: "Parceiras e financiadoras", en: "Partners and funders" }, itens: [
+      { nome: "Mapa do Acolhimento" }, { nome: "Instituto Natura" }, { nome: "OAK Foundation" },
+      { nome: "J-PAL" }, { nome: "Instituto de Estudos Socioeconômicos", sigla: "INESC" },
+      { nome: "CARE" }, { nome: "Agence Française de Développement", sigla: "AFD" },
+    ] },
+    { grupo: { pt: "Movimentos, organizações e academia", en: "Movements, organisations and academia" }, itens: [
+      { nome: "Rede de Mulheres Pescadoras da Costa dos Corais" },
+      { nome: "Rede de Jovens Protagonistas da Pesca Artesanal da Costa dos Corais" },
+      { nome: "Associação Internacional Maylê Sara Kalí", sigla: "AMSK" },
+      { nome: "Instituto Avançado de Tecnologia e Inovação", sigla: "IATI" },
+      { nome: "Instituto Diversus" }, { nome: "Catálise Social" }, { nome: "ICARE" },
+      { nome: "Universidade Federal de Alagoas", sigla: "UFAL" },
+      { nome: "Faculdade Cesmac do Sertão" },
+      { nome: "Núcleo de Estudos sobre Diversidade e Educação no Sertão Alagoano", sigla: "NUDES" },
+      { nome: "Grupo de Pesquisa Frida Kahlo" },
+    ] },
+  ],
   email: "equipe@igeni.org.br",
   whatsapp: "",
   instagram: "https://www.instagram.com/institutogeni",

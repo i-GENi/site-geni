@@ -213,7 +213,7 @@ export function CardProjeto({ p, lang, cats }: { p: Project; lang: Lang; cats: C
   return (
     <Link className="card" href={href(lang, `${ROTAS.projetos}/${p.slug.current}`)}>
       <Foto img={p.image} w={900} />
-      {cat && <span className="tag">{cat.title}</span>}
+      {cat && <span className="tag">{lang === "en" ? cat.titleEn || cat.title : cat.title}</span>}
       <h3>{pick(lang, p.title, p.titleEng)}</h3>
       <p>{blocksText(pick(lang, p.contextPt, p.contextEng), 160)}</p>
     </Link>

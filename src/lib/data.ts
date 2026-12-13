@@ -8,6 +8,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { NOMES_CATEGORIAS } from "@/content/extras";
 import { INSTITUCIONAL_PADRAO, type Institucional } from "@/content/institucional";
 
 export const PROJECT_ID = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "hjh36ahh";
@@ -21,7 +22,7 @@ export type Ref = { _ref: string; _key?: string };
 export type SanityImage = { _type?: "image"; asset?: { _ref: string } } | undefined;
 export type Block = { _type: string; _key?: string; style?: string; children?: any[]; [k: string]: any };
 
-export type Category = { _id: string; title: string; slug?: { current: string }; description?: string; color?: string };
+export type Category = { _id: string; title: string; titleEn?: string; slug?: { current: string }; description?: string; color?: string };
 export type Kpi = { _id: string; title: string; value: string; label?: string; labelEng?: string };
 export type Post = {
   _id: string; title: string; titleEng?: string; subtitle?: string; subtitleEng?: string;
@@ -82,7 +83,13 @@ const byDateDesc = (a: { publishedAt?: string }, b: { publishedAt?: string }) =>
 
 const ofType = async <T,>(t: string) => (await all()).filter((d) => d._type === t) as unknown as T[];
 
-export async function getCategories() { return ofType<Category>("category"); }
+export async function getCategories() {
+  // Nomes novos das frentes (definidos no código até serem gravados no Sanity).
+  return (await ofType<Category>("category")).map((c) => {
+    const n = NOMES_CATEGORIAS[c.slug?.current || ""];
+    return n ? { ...c, title: n.pt, titleEn: n.en } : c;
+  });
+}
 export async function getKpis() {
   const k = await ofType<Kpi>("kpi");
   // ordem estável: a mesma do site anterior

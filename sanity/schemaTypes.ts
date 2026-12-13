@@ -186,8 +186,14 @@ const team = defineType({
   preview: { select: { title: "name", subtitle: "role", media: "image" } },
 });
 
+const DICA = "Para destacar um trecho, coloque-o entre *asteriscos*.";
 const T = (name: string, title: string, description?: string) =>
   defineField({ name, title, type: "textoBilingue", description });
+const lista = (name: string, title: string, membro: string, campos: any[], prev: Record<string, string>) =>
+  defineField({
+    name, title, type: "array",
+    of: [defineArrayMember({ type: "object", name: membro, fields: campos, preview: { select: prev } })],
+  });
 
 const institucional = defineType({
   name: "institucional",
@@ -196,27 +202,45 @@ const institucional = defineType({
   description: "Textos fixos do site. Campo vazio = o site usa o texto padrão.",
   groups: [
     { name: "home", title: "Página inicial", default: true },
+    { name: "numeros", title: "Números e depoimentos" },
     { name: "quem", title: "Quem somos" },
     { name: "como", title: "Como atuamos" },
+    { name: "midia", title: "Mídia e agenda" },
     { name: "contato", title: "Contato e apoio" },
   ],
   fields: [
     { ...T("heroTitulo", "Título principal (parte em branco)"), group: "home" },
     { ...T("heroDestaque", "Título principal (parte em ouro)"), group: "home" },
-    { ...T("heroTexto", "Texto de abertura"), group: "home" },
+    { ...T("heroTexto", "Texto de abertura", DICA), group: "home" },
     { ...T("racaTitulo", "Título da seção sobre raça"), group: "home" },
-    { ...T("racaTexto", "Texto da seção sobre raça"), group: "home" },
+    { ...T("racaTexto", "Texto da seção sobre raça", DICA), group: "home" },
     { ...defineField({ name: "racaDadoValor", title: "Dado em destaque (número)", type: "string" }), group: "home" },
     { ...T("racaDadoLegenda", "Legenda do dado"), group: "home" },
     { ...T("racaDadoFonte", "Fonte do dado"), group: "home" },
-    { ...T("quemSomosIntro", "Apresentação"), group: "quem" },
-    { ...T("missao", "Missão"), group: "quem" },
-    { ...T("visao", "Visão"), group: "quem" },
+    { ...T("novaFaseTitulo", "Nova fase: título"), group: "home" },
+    { ...T("novaFaseTexto", "Nova fase: texto", DICA), group: "home" },
+    { ...lista("numerosPrincipais", "Números em destaque (4)", "numeroDestaque", [
+      defineField({ name: "valor", title: "Número", type: "string" }),
+      defineField({ name: "rotulo", title: "O que o número mede", type: "textoBilingue" }),
+    ], { title: "valor", subtitle: "rotulo.pt" }), group: "numeros" },
+    { ...lista("numeros", "Outros números", "numero", [
+      defineField({ name: "valor", title: "Número", type: "string" }),
+      defineField({ name: "rotulo", title: "O que o número mede", type: "textoBilingue" }),
+    ], { title: "valor", subtitle: "rotulo.pt" }), group: "numeros" },
+    { ...lista("depoimentos", "Depoimentos", "depoimento", [
+      defineField({ name: "texto", title: "Depoimento", type: "textoBilingue" }),
+      defineField({ name: "nome", title: "Nome", type: "string" }),
+      defineField({ name: "cargo", title: "Cargo / organização", type: "textoBilingue" }),
+    ], { title: "nome", subtitle: "texto.pt" }), group: "numeros" },
+    { ...T("quemSomosIntro", "Apresentação", DICA), group: "quem" },
+    { ...T("missao", "Missão", DICA), group: "quem" },
+    { ...T("visao", "Visão", DICA), group: "quem" },
     { ...defineField({ name: "objetivos", title: "Objetivos", type: "array", of: [defineArrayMember({ type: "textoBilingue" })] }), group: "quem" },
     {
       ...defineField({
         name: "marcos",
-        title: "Nossos marcos",
+        title: "Nossos marcos (versão antiga)",
+        hidden: true,
         type: "array",
         of: [
           defineArrayMember({
@@ -232,8 +256,26 @@ const institucional = defineType({
       }),
       group: "quem",
     },
-    { ...defineField({ name: "parceiros", title: "Parcerias", type: "array", of: [defineArrayMember({ type: "string" })] }), group: "quem" },
-    { ...T("comoAtuamosIntro", "Introdução"), group: "como" },
+    { ...lista("linhaDoTempo", "Nossos marcos", "passo", [
+      defineField({ name: "ano", title: "Ano", type: "string" }),
+      defineField({ name: "titulo", title: "Título", type: "textoBilingue" }),
+      defineField({ name: "texto", title: "Texto", type: "textoBilingue" }),
+    ], { title: "ano", subtitle: "titulo.pt" }), group: "quem" },
+    { ...defineField({ name: "parceiros", title: "Parcerias (versão antiga)", type: "array", hidden: true, of: [defineArrayMember({ type: "string" })] }), group: "quem" },
+    { ...defineField({
+      name: "parcerias", title: "Parcerias", type: "array",
+      description: "Grupos de parceiras. Em cada parceira, envie o logo (PNG ou SVG, fundo transparente) para ele aparecer no site.",
+      of: [defineArrayMember({ type: "object", name: "grupoParceiras", fields: [
+        defineField({ name: "grupo", title: "Nome do grupo", type: "textoBilingue" }),
+        lista("itens", "Parceiras", "parceira", [
+          defineField({ name: "nome", title: "Nome", type: "string" }),
+          defineField({ name: "sigla", title: "Sigla (opcional)", type: "string" }),
+          defineField({ name: "url", title: "Site (opcional)", type: "url" }),
+          defineField({ name: "logo", title: "Logo", type: "image" }),
+        ], { title: "nome", subtitle: "sigla", media: "logo" }),
+      ], preview: { select: { title: "grupo.pt" } } })],
+    }), group: "quem" },
+    { ...T("comoAtuamosIntro", "Introdução", DICA), group: "como" },
     {
       ...defineField({
         name: "eixos",
@@ -256,6 +298,23 @@ const institucional = defineType({
     { ...T("metodoTitulo", "Título do método"), group: "como" },
     { ...T("metodoTexto", "Texto do método"), group: "como" },
     { ...T("reguaTexto", "Régua de Maturidade"), group: "como" },
+    { ...defineField({ name: "reguaEixos", title: "Dimensões da Régua", type: "array", of: [defineArrayMember({ type: "textoBilingue" })] }), group: "como" },
+    { ...lista("porQue", "Por que política pública", "porqueItem", [
+      defineField({ name: "titulo", title: "Título", type: "textoBilingue" }),
+      defineField({ name: "texto", title: "Texto", type: "textoBilingue" }),
+    ], { title: "titulo.pt", subtitle: "texto.pt" }), group: "como" },
+    { ...lista("naMidia", "GENi na mídia", "materia", [
+      defineField({ name: "data", title: "Data", type: "date" }),
+      defineField({ name: "veiculo", title: "Veículo", type: "string" }),
+      defineField({ name: "titulo", title: "Título da matéria", type: "string" }),
+      defineField({ name: "url", title: "Link", type: "url" }),
+    ], { title: "titulo", subtitle: "veiculo" }), group: "midia" },
+    { ...lista("agenda", "GENi no Brasil e no mundo", "evento", [
+      defineField({ name: "quando", title: "Quando (ex.: mai. 2025)", type: "string" }),
+      defineField({ name: "titulo", title: "Evento", type: "string" }),
+      defineField({ name: "local", title: "Local", type: "string" }),
+      defineField({ name: "texto", title: "O que fizemos", type: "textoBilingue" }),
+    ], { title: "titulo", subtitle: "quando" }), group: "midia" },
     { ...T("apoieTexto", "Texto da página Apoie"), group: "contato" },
     { ...defineField({ name: "email", title: "E-mail de contato", type: "string" }), group: "contato" },
     { ...defineField({ name: "whatsapp", title: "WhatsApp (só números, com DDI)", type: "string", description: "Ex.: 5531999999999. Deixe vazio para não exibir." }), group: "contato" },

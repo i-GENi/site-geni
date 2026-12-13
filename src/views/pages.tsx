@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  getInstitucional, getKpis, getProjects, getProject, getPosts, getPost, getResearch, getTeam, getCategories,
+  getInstitucional, getProjects, getProject, getPosts, getPost, getResearch, getTeam, getCategories,
   pick, formatDate, blocksText, hasText, type Lang, type Block,
 } from "@/lib/data";
 import { t, href, ROTAS, ASSUNTOS } from "@/content/ui";
 import type { Institucional } from "@/content/institucional";
 import { Topo, Rodape, Faixa, Foto, Texto, CardProjeto, CardNoticia, CardPesquisa, Vazio, Modulo, LinhaViva, type Cor } from "@/components/ui";
 import { FiltroProjetos, FormContato } from "@/components/client";
+import { Realce, DiagramaArticulacao, DiagramaObjetivos, Regua, NovaFase, Numeros, Depoimentos, EquipeLarga, LinhaDoTempo, Parcerias, NaMidia, AgendaLista } from "@/components/marca";
 
 /* ---------- moldura ---------- */
 
@@ -22,7 +23,7 @@ async function Shell({ lang, path, children }: { lang: Lang; path: string; child
   );
 }
 
-function Cabecalho({ titulo, lead }: { titulo: string; lead?: string }) {
+function Cabecalho({ titulo, lead }: { titulo: string; lead?: React.ReactNode }) {
   return (
     <section className="cab com-arte">
       <LinhaViva estatica className="cab-arte" />
@@ -62,8 +63,8 @@ function Pecas({ itens }: { itens: { valor: string; rotulo: string }[] }) {
 /* ---------- início ---------- */
 
 export async function Inicio({ lang }: { lang: Lang }) {
-  const [inst, kpis, projetos, posts, pesquisas, cats] = await Promise.all([
-    getInstitucional(), getKpis(), getProjects(), getPosts(), getResearch(), getCategories(),
+  const [inst, projetos, posts, pesquisas, cats, team] = await Promise.all([
+    getInstitucional(), getProjects(), getPosts(), getResearch(), getCategories(), getTeam(),
   ]);
   return (
     <Shell lang={lang} path="/">
@@ -74,7 +75,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
             <h1 className="display">
               {L(inst.heroTitulo, lang)} <span className="ouro-txt" style={{ display: "block" }}>{L(inst.heroDestaque, lang)}</span>
             </h1>
-            <p className="lead">{L(inst.heroTexto, lang)}</p>
+            <p className="lead"><Realce texto={L(inst.heroTexto, lang)} /></p>
             <div className="btns">
               <Link className="btn ouro" href={href(lang, ROTAS.comoAtuamos)}>{t("conhecaTrabalho", lang)}</Link>
               <Link className="btn contorno" href={href(lang, ROTAS.contato)}>{t("faleConosco", lang)}</Link>
@@ -86,11 +87,13 @@ export async function Inicio({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <NovaFase inst={inst} lang={lang} equipe={team.equipe} />
+
       <section className="band papel">
         <div className="wrap dado">
           <div>
             <h2 className="h2">{L(inst.racaTitulo, lang)}</h2>
-            <p className="lead">{L(inst.racaTexto, lang)}</p>
+            <p className="lead"><Realce texto={L(inst.racaTexto, lang)} /></p>
           </div>
           <div className="dado-caixa">
             <div className="num">{inst.racaDadoValor}</div>
@@ -100,14 +103,7 @@ export async function Inicio({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      {kpis.length > 0 && (
-        <section className="band" aria-labelledby="impacto">
-          <div className="wrap">
-            <h2 className="h2" id="impacto">{t("impacto", lang)}</h2>
-            <Pecas itens={kpis.map((k) => ({ valor: k.value, rotulo: ((lang === "en" ? k.labelEng || k.label : k.label) || "").trim() }))} />
-          </div>
-        </section>
-      )}
+      <Numeros inst={inst} lang={lang} Pecas={Pecas} />
 
       <section className="band">
         <div className="wrap">
@@ -130,6 +126,8 @@ export async function Inicio({ lang }: { lang: Lang }) {
           </div>
         </div>
       </section>
+
+      <Depoimentos inst={inst} lang={lang} />
 
       {posts.length > 0 && (
         <section className="band">
@@ -203,46 +201,38 @@ function Chamada({ lang, inst }: { lang: Lang; inst: Institucional }) {
 
 export async function QuemSomos({ lang }: { lang: Lang }) {
   const [inst, team] = await Promise.all([getInstitucional(), getTeam()]);
-  const ultimoAno = inst.marcos.at(-1)?.ano;
   return (
     <Shell lang={lang} path={ROTAS.quemSomos}>
       <Faixa tipo="fina" />
-      <Cabecalho titulo={t("quemSomos", lang)} lead={L(inst.quemSomosIntro, lang)} />
+      <Cabecalho titulo={t("quemSomos", lang)} lead={<Realce texto={L(inst.quemSomosIntro, lang)} />} />
 
-      <section className="band tight">
-        <div className="wrap duas">
-          <div className="bloco"><div className="rot">{t("missao", lang)}</div><p>{L(inst.missao, lang)}</p></div>
-          <div className="bloco"><div className="rot">{t("visao", lang)}</div><p>{L(inst.visao, lang)}</p></div>
+      <NovaFase inst={inst} lang={lang} equipe={team.equipe} comLink={false} />
+
+      <section className="band">
+        <div className="wrap mv">
+          <div className="mv-missao">
+            <p className="mv-rot">{t("missao", lang)}</p>
+            <p className="mv-txt"><Realce texto={L(inst.missao, lang)} /></p>
+          </div>
+          <div className="mv-visao">
+            <p className="mv-rot">{t("visao", lang)}</p>
+            <p className="mv-txt"><Realce texto={L(inst.visao, lang)} /></p>
+          </div>
         </div>
       </section>
 
       <section className="band papel">
         <div className="wrap">
           <h2 className="h2">{t("objetivos", lang)}</h2>
-          <ul className="objetivos">
-            {inst.objetivos.map((o, i) => (
-              <li key={i}><Modulo {...([{ forma: "arco", cor: "vermelho" }, { forma: "u", cor: "ouro" }, { forma: "canto", cor: "laranja" }, { forma: "arco", cor: "petroleo" }, { forma: "u", cor: "vermelho" }] as const)[i % 5]} />{L(o, lang)}</li>
-            ))}
-          </ul>
+          <DiagramaObjetivos inst={inst} lang={lang} />
         </div>
       </section>
 
       {team.equipe.length > 0 && (
-        <section className="band">
+        <section className="band" id="equipe">
           <div className="wrap">
             <h2 className="h2">{t("equipe", lang)}</h2>
-            <div className="pessoas">
-              {team.equipe.map((m) => (
-                <article className="pessoa" key={m._id}>
-                  <Foto img={m.image} alt={m.name} w={800} natural />
-                  <div>
-                    <h3>{m.name}</h3>
-                    <p className="cargo">{pick(lang, m.role, m.roleEng)}</p>
-                    {(pick(lang, m.bio, m.bioEng) || "").split(/\n+/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
-                  </div>
-                </article>
-              ))}
-            </div>
+            <EquipeLarga equipe={team.equipe} lang={lang} />
           </div>
         </section>
       )}
@@ -267,27 +257,19 @@ export async function QuemSomos({ lang }: { lang: Lang }) {
         </section>
       )}
 
-      <section className="band">
+      <section className="band papel">
         <div className="wrap">
           <h2 className="h2">{t("marcos", lang)}</h2>
-          <ol className="linha-tempo">
-            {inst.marcos.map((m, i) => (
-              <li key={i} className={m.ano === ultimoAno ? "agora" : undefined}>
-                <b>{m.ano}</b><span>{L(m.texto, lang)}</span>
-              </li>
-            ))}
-          </ol>
+          <LinhaDoTempo inst={inst} lang={lang} />
         </div>
       </section>
 
-      {inst.parceiros.length > 0 && (
-        <section className="band ouro">
-          <div className="wrap">
-            <h2 className="h2">{t("parcerias", lang)}</h2>
-            <ul className="parceiros">{inst.parceiros.map((p) => <li key={p}>{p}</li>)}</ul>
-          </div>
-        </section>
-      )}
+      <section className="band">
+        <div className="wrap">
+          <h2 className="h2">{t("parcerias", lang)}</h2>
+          <Parcerias inst={inst} lang={lang} />
+        </div>
+      </section>
     </Shell>
   );
 }
@@ -296,11 +278,37 @@ export async function QuemSomos({ lang }: { lang: Lang }) {
 
 export async function ComoAtuamos({ lang }: { lang: Lang }) {
   const inst = await getInstitucional();
+  const pecas: { forma: "arco" | "u" | "canto"; cor: Cor }[] = [
+    { forma: "arco", cor: "vermelho" }, { forma: "canto", cor: "ouro" }, { forma: "u", cor: "laranja" }, { forma: "arco", cor: "petroleo" },
+  ];
   return (
     <Shell lang={lang} path={ROTAS.comoAtuamos}>
       <Faixa tipo="fina" />
-      <Cabecalho titulo={t("comoAtuamos", lang)} lead={L(inst.comoAtuamosIntro, lang)} />
+      <Cabecalho titulo={t("comoAtuamos", lang)} lead={<Realce texto={L(inst.comoAtuamosIntro, lang)} />} />
+      <section className="band tight diag-band">
+        <div className="wrap">
+          <div className="diag-top">
+            <h2 className="h2">{t("articulacao", lang)}</h2>
+            <p className="lead">{t("articulacaoLead", lang)}</p>
+          </div>
+          <DiagramaArticulacao lang={lang} />
+        </div>
+      </section>
       <section className="band tight"><div className="wrap"><Eixos inst={inst} lang={lang} /></div></section>
+      <section className="band papel">
+        <div className="wrap">
+          <h2 className="h2">{t("porQue", lang)}</h2>
+          <div className="porque">
+            {inst.porQue.map((e, i) => (
+              <article key={i}>
+                <Modulo {...pecas[i % pecas.length]} />
+                <h3 className="h3">{L(e.titulo, lang)}</h3>
+                <p>{L(e.texto, lang)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
       <section className="band">
         <div className="wrap duas metodo">
           <div>
@@ -311,11 +319,15 @@ export async function ComoAtuamos({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className="band vermelho">
-        <div className="wrap">
-          <h2 className="h2">{t("regua", lang)}</h2>
-          <p className="lead">{L(inst.reguaTexto, lang)}</p>
+        <div className="wrap regua-grid">
+          <div>
+            <h2 className="h2">{t("regua", lang)}</h2>
+            <p className="lead">{L(inst.reguaTexto, lang)}</p>
+          </div>
+          <Regua inst={inst} lang={lang} />
         </div>
       </section>
+      <Depoimentos inst={inst} lang={lang} />
       <Chamada lang={lang} inst={inst} />
     </Shell>
   );
@@ -327,7 +339,7 @@ export async function Projetos({ lang }: { lang: Lang }) {
   const [projetos, cats] = await Promise.all([getProjects(), getCategories()]);
   const filtros = cats
     .filter((c) => ["inovacao-em-governos-para-justica-de-genero-e-raca", "justica-climatica-e-de-genero"].includes(c.slug?.current || ""))
-    .map((c) => ({ id: c._id, nome: c.title }));
+    .map((c) => ({ id: c._id, nome: lang === "en" ? c.titleEn || c.title : c.title }));
   const itens = projetos.map((p) => ({ cats: (p.category || []).map((r) => r._ref), node: <CardProjeto p={p} lang={lang} cats={cats} /> , id: p._id }));
   return (
     <Shell lang={lang} path={ROTAS.projetos}>
@@ -423,7 +435,7 @@ export async function ProjetoDetalhe({ lang, slug }: { lang: Lang; slug: string 
 /* ---------- notícias ---------- */
 
 export async function Noticias({ lang }: { lang: Lang }) {
-  const posts = await getPosts();
+  const [posts, inst] = await Promise.all([getPosts(), getInstitucional()]);
   return (
     <Shell lang={lang} path={ROTAS.noticias}>
       <Faixa tipo="fina" />
@@ -431,6 +443,18 @@ export async function Noticias({ lang }: { lang: Lang }) {
       <section className="band tight" style={{ paddingTop: 0 }}>
         <div className="wrap">
           {posts.length ? <div className="grade">{posts.map((p) => <CardNoticia key={p._id} p={p} lang={lang} />)}</div> : <Vazio lang={lang} />}
+        </div>
+      </section>
+      <section className="band papel">
+        <div className="wrap duas-midia">
+          <div>
+            <h2 className="h2">{t("naMidia", lang)}</h2>
+            <NaMidia inst={inst} lang={lang} />
+          </div>
+          <div>
+            <h2 className="h2">{t("agenda", lang)}</h2>
+            <AgendaLista inst={inst} lang={lang} />
+          </div>
         </div>
       </section>
     </Shell>
