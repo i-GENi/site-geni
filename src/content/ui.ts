@@ -21,7 +21,7 @@ const UI = {
   novaFase: { pt: "Nova fase", en: "A new phase" },
   conhecaEquipe: { pt: "Conheça a equipe", en: "Meet the team" },
   impactoNumeros: { pt: "Impacto em números", en: "Impact in numbers" },
-  fonteRelatorio: { pt: "Fonte: Relatório de Atividades 2024–2025 do Instituto GENi.", en: "Source: Instituto GENi Activity Report 2024–2025." },
+  fonteRelatorio: { pt: "Detalhamento de 2024–2025: Relatório de Atividades do Instituto GENi.", en: "Breakdown for 2024–2025: Instituto GENi Activity Report." },
   depoimentos: { pt: "O que dizem as parceiras", en: "What our partners say" },
   articulacao: { pt: "Onde o GENi atua", en: "Where GENi works" },
   articulacaoLead: { pt: "Políticas públicas efetivas nascem do encontro entre Estado e sociedade civil. Nosso papel é provocar esse encontro e sustentá-lo.", en: "Effective public policy is born where the State and civil society meet. Our role is to make that meeting happen and keep it going." },

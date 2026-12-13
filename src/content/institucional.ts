@@ -17,6 +17,7 @@ export type Institucional = {
   heroTitulo: T;
   heroDestaque: T;
   heroTexto: T;
+  bioFrase: T;
   racaTitulo: T;
   racaTexto: T;
   racaDadoValor: string;
@@ -57,6 +58,10 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
   heroTexto: {
     pt: "Somos uma organização dirigida por mulheres negras. Trabalhamos por dentro do Estado para que a política para mulheres chegue e para que governos deixem de reproduzir o racismo e o sexismo que deveriam enfrentar.",
     en: "We are an organisation led by Black women. We work inside government so that policies for women reach them, and so that the State stops reproducing the racism and sexism it is meant to confront.",
+  },
+  bioFrase: {
+    pt: "Conectamos *governos e movimentos de mulheres* para transformar políticas públicas com *justiça racial*, participação social e protagonismo territorial.",
+    en: "We connect *governments and women's movements* to transform public policy with *racial justice*, social participation and territorial leadership.",
   },
   racaTitulo: {
     pt: "Por que raça vem primeiro",
@@ -170,13 +175,14 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     { ano: "2025", titulo: { pt: "Cinco estados do Nordeste", en: "Five Northeastern states" }, texto: { pt: "Piauí e Paraíba entram no programa. Em Alagoas, os organismos de políticas para mulheres passam de 18 para 44, o Estado institui a Política Alagoas Lilás e ganha o Plano Decenal de Enfrentamento aos Feminicídios, que ajudamos a elaborar.", en: "Piauí and Paraíba join the programme. In Alagoas, women's policy bodies grow from 18 to 44, the State establishes the Alagoas Lilás Policy and adopts the Ten-Year Plan to Confront Femicide, which we helped draft." } },
     { ano: "2025", titulo: { pt: "Mulheres das águas", en: "Women of the waters" }, texto: { pt: "Com a Rede de Mulheres Pescadoras da Costa dos Corais, levamos gênero e clima à 19ª Conferência Internacional sobre Adaptação Baseada na Comunidade e apoiamos o planejamento estratégico da Rede.", en: "With the Costa dos Corais Women Fishers Network, we take gender and climate to the 19th International Conference on Community-Based Adaptation and support the Network's strategic planning." } },
     { ano: "2025", titulo: { pt: "Marcha das Mulheres Negras", en: "Black Women's March" }, texto: { pt: "Compomos a mesa de lançamento do Comitê de Enfrentamento à Violência de Gênero e Raça da Marcha e marchamos em Brasília.", en: "We join the launch of the March's Committee against Gender and Racial Violence and march in Brasília." } },
+    { ano: "2026", titulo: { pt: "Percurso Formativo do Alagoas Lilás", en: "Alagoas Lilás training pathway" }, texto: { pt: "Com a Secretaria da Mulher de Alagoas e o Instituto Natura, apoiamos a formação da rede de enfrentamento à violência contra as mulheres em quase todas as regiões do estado. O ciclo, iniciado em janeiro, foi concluído em abril.", en: "With the Alagoas Women's Secretariat and Instituto Natura, we supported training for the network addressing violence against women in almost every region of the state. The cycle began in January and ended in April." } },
     { ano: "2026", titulo: { pt: "Nova fase", en: "A new phase" }, texto: { pt: "Duas mulheres negras à frente do GENi. Gênero e raça no centro das políticas públicas.", en: "Two Black women leading GENi. Gender and race at the centre of public policy." } },
   ],
   numerosPrincipais: [
-    { valor: "+8 mi", rotulo: { pt: "de mulheres e meninas nos estados parceiros, alcançadas pelas políticas que apoiamos", en: "women and girls in partner states, reached by the policies we support" } },
-    { valor: "5", rotulo: { pt: "secretarias estaduais parceiras no Nordeste", en: "partner state secretariats in the Northeast" } },
-    { valor: "152", rotulo: { pt: "municípios diretamente impactados pelo trabalho do GENi", en: "municipalities directly impacted by GENi's work" } },
-    { valor: "446", rotulo: { pt: "gestoras públicas capacitadas", en: "public managers trained" } },
+    { valor: "+8 mi", rotulo: { pt: "de mulheres e meninas impactadas pelas políticas públicas desenvolvidas pelos estados parceiros", en: "women and girls impacted by public policies developed by partner states" } },
+    { valor: "5", rotulo: { pt: "estados brasileiros com presença consolidada", en: "Brazilian states with a consolidated presence" } },
+    { valor: "260", rotulo: { pt: "municípios diretamente impactados pelo trabalho do GENi", en: "municipalities directly impacted by GENi's work" } },
+    { valor: "+1.500", rotulo: { pt: "pessoas capacitadas", en: "people trained" } },
   ],
   numeros: [
     { valor: "131", rotulo: { pt: "mulheres de organizações da sociedade civil capacitadas", en: "women from civil society organisations trained" } },
@@ -224,9 +230,14 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     { quando: "nov. 2025", titulo: "Marcha das Mulheres Negras", local: "Brasília", texto: { pt: "Nenhuma política para mulheres se sustenta sem enfrentar o racismo estrutural.", en: "No policy for women holds without confronting structural racism." } },
   ],
   naMidia: [
+    { data: "2026-04-17", veiculo: "Tribuna do Sertão", titulo: "Alagoas Lilás: Percurso Formativo Territorial conclui ciclo de capacitação para atendimento às mulheres vítimas de violência", url: "https://www.tribunadosertao.com.br/alagoas/2026/04/17/889355-alagoas-lilas-percurso-formativo-territorial-conclui-ciclo-de-capacitacao-para-atendimento-as-mulheres-vitimas-de-violencia" },
+    { data: "2026-03-16", veiculo: "Tribuna do Sertão", titulo: "Percurso Formativo do Alagoas Lilás chega a União dos Palmares e São José da Laje", url: "https://www.tribunadosertao.com.br/alagoas/2026/03/16/873407-percurso-formativo-do-alagoas-lilas-chega-a-uniao-dos-palmares-e-sao-jose-da-laje" },
+    { data: "2026-03-13", veiculo: "Tribuna do Sertão", titulo: "Alagoas Lilás realiza formação para rede de combate à violência contra a mulher em Batalha e região", url: "https://www.tribunadosertao.com.br/alagoas/2026/03/13/872287-alagoas-lilas-realiza-formacao-para-rede-de-combate-a-violencia-contra-a-mulher-em-batalha-e-regiao" },
+    { data: "2026-03-11", veiculo: "Tribuna do Sertão", titulo: "Percurso Formativo Territorial do Alagoas Lilás chega a mais de 40 municípios no Mês das Mulheres", url: "https://www.tribunadosertao.com.br/alagoas/2026/03/11/870786-percurso-formativo-territorial-do-alagoas-lilas-chega-a-mais-de-40-municipios-no-mes-das-mulheres" },
     { data: "2025-07-11", veiculo: "Governo do Piauí", titulo: "Formação Fortalece Elas debate políticas públicas de cuidado com gestoras municipais do Piauí", url: "https://www.pi.gov.br/formacao-fortalece-elas-debate-politicas-publicas-de-cuidado-com-gestoras-municipais-do-piaui/" },
     { data: "2025-06-26", veiculo: "Governo do Piauí", titulo: "Sempi realiza curso de formação sobre políticas públicas para equidade de gênero nos municípios", url: "https://www.pi.gov.br/sempi-realiza-curso-de-formacao-sobre-politicas-publicas-para-equidade-de-genero-nos-municipios/" },
     { data: "2025-06-06", veiculo: "Governo do Piauí", titulo: "Sempi capacita gestoras municipais para promoção da equidade de gênero nas políticas públicas", url: "https://www.pi.gov.br/sempi-capacita-gestoras-municipais-para-promocao-da-equidade-de-genero-nas-politicas-publicas/" },
+    { data: "2025-02-21", veiculo: "Tribuna do Sertão", titulo: "Secretária da Mulher e ministra Cida Gonçalves participam de encontro com gestoras municipais de Alagoas", url: "https://www.tribunadosertao.com.br/alagoas/2025/02/21/720485-secretaria-da-mulher-e-ministra-cida-goncalves-participam-de-encontro-com-gestoras-municipais-de-alagoas" },
     { data: "2025-03-13", veiculo: "Tribuna do Sertão", titulo: "Secretaria da Mulher realiza reuniões de mapeamento para fortalecer Rede de Enfrentamento à Violência", url: "https://www.tribunadosertao.com.br/alagoas/2025/03/13/726019-secretaria-da-mulher-realiza-reunioes-de-mapeamento-para-fortalecer-rede-de-enfrentamento-a-violencia" },
     { data: "2024-03-03", veiculo: "Eufemea", titulo: "Secretaria da Mulher inicia formação para gestoras municipais sobre políticas públicas de gênero", url: "https://www.eufemea.com/2024/03/secretaria-da-mulher-inicia-formacao-para-gestoras-municipais-sobre-politicas-publicas-de-genero/" },
   ],
@@ -238,21 +249,22 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
       { nome: "Secretaria de Estado das Mulheres do Piauí", sigla: "SEMPI · PI" },
       { nome: "Secretaria da Mulher e da Diversidade Humana da Paraíba", sigla: "SEMDH · PB" },
     ] },
-    { grupo: { pt: "Parceiras e financiadoras", en: "Partners and funders" }, itens: [
+    { grupo: { pt: "Financiadores", en: "Funders" }, itens: [
       { nome: "Mapa do Acolhimento" }, { nome: "Instituto Natura" }, { nome: "OAK Foundation" },
-      { nome: "J-PAL" }, { nome: "Instituto de Estudos Socioeconômicos", sigla: "INESC" },
-      { nome: "CARE" }, { nome: "Agence Française de Développement", sigla: "AFD" },
     ] },
-    { grupo: { pt: "Movimentos, organizações e academia", en: "Movements, organisations and academia" }, itens: [
+    { grupo: { pt: "Parcerias", en: "Partners" }, itens: [
       { nome: "Rede de Mulheres Pescadoras da Costa dos Corais" },
       { nome: "Rede de Jovens Protagonistas da Pesca Artesanal da Costa dos Corais" },
       { nome: "Associação Internacional Maylê Sara Kalí", sigla: "AMSK" },
       { nome: "Instituto Avançado de Tecnologia e Inovação", sigla: "IATI" },
       { nome: "Instituto Diversus" }, { nome: "Catálise Social" }, { nome: "ICARE" },
+      { nome: "J-PAL" }, { nome: "Instituto de Estudos Socioeconômicos", sigla: "INESC" },
+      { nome: "Núcleo de Estudos e Pesquisa sobre a Mulher (UFMG)", sigla: "NEPEM" },
       { nome: "Universidade Federal de Alagoas", sigla: "UFAL" },
       { nome: "Faculdade Cesmac do Sertão" },
       { nome: "Núcleo de Estudos sobre Diversidade e Educação no Sertão Alagoano", sigla: "NUDES" },
       { nome: "Grupo de Pesquisa Frida Kahlo" },
+      { nome: "CARE" }, { nome: "Agence Française de Développement", sigla: "AFD" },
     ] },
   ],
   email: "equipe@igeni.org.br",

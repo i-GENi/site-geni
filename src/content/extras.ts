@@ -39,3 +39,20 @@ export const FRASES_EM_DESTAQUE: string[] = [
   "the State responds to Black women and to all women", "has a colour", "where every assessment",
   "where the State, civil society and communities meet",
 ];
+
+// Logos das parcerias (apresentação institucional, dez/2026). Uma logo enviada no Studio tem prioridade sobre estas.
+export const LOGOS_PARCEIROS: Record<string, string> = {
+  "Secretaria de Estado da Mulher e dos Direitos Humanos de Alagoas": "semudh-al",
+  "Secretaria das Mulheres, da Juventude, da Igualdade Racial e dos Direitos Humanos do Rio Grande do Norte": "semjidh-rn",
+  "Secretaria de Estado de Políticas para as Mulheres de Sergipe": "spm-se",
+  "Secretaria de Estado das Mulheres do Piauí": "sempi-pi",
+  "Secretaria da Mulher e da Diversidade Humana da Paraíba": "semdh-pb",
+  "Mapa do Acolhimento": "mapa-do-acolhimento", "Instituto Natura": "natura", "OAK Foundation": "oak",
+  "Rede de Mulheres Pescadoras da Costa dos Corais": "rede-pescadoras",
+  "Rede de Jovens Protagonistas da Pesca Artesanal da Costa dos Corais": "jovens-pescadores",
+  "Associação Internacional Maylê Sara Kalí": "amsk", "Instituto Avançado de Tecnologia e Inovação": "iati",
+  "Instituto Diversus": "diversus", "Catálise Social": "catalise", "ICARE": "icare", "J-PAL": "j-pal",
+  "Instituto de Estudos Socioeconômicos": "inesc", "Núcleo de Estudos e Pesquisa sobre a Mulher (UFMG)": "nepem",
+  "Universidade Federal de Alagoas": "ufal", "Faculdade Cesmac do Sertão": "cesmac",
+  "Núcleo de Estudos sobre Diversidade e Educação no Sertão Alagoano": "nudes", "Grupo de Pesquisa Frida Kahlo": "frida-kahlo",
+};

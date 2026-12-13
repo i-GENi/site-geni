@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Lang, TeamMember } from "@/lib/data";
 import { pick, formatDate, imageUrl } from "@/lib/data";
 import type { Institucional, T } from "@/content/institucional";
-import { FRASES_EM_DESTAQUE, EQUIPE_EXTRA } from "@/content/extras";
+import { FRASES_EM_DESTAQUE, EQUIPE_EXTRA, LOGOS_PARCEIROS } from "@/content/extras";
 import { t, href, ROTAS } from "@/content/ui";
 import { Modulo, LinhaViva, Foto, type Cor } from "@/components/ui";
 
@@ -313,7 +313,8 @@ export function Parcerias({ inst, lang }: { inst: Institucional; lang: Lang }) {
           <h3 className="h3">{L(g.grupo, lang)}</h3>
           <ul>
             {g.itens.map((p, i) => {
-              const logo = imageUrl(p.logo as any, 400);
+              const arq = LOGOS_PARCEIROS[p.nome];
+              const logo = imageUrl(p.logo as any, 400) || (arq ? `/parceiros/${arq}.png` : null);
               const conteudo = logo ? <img src={logo} alt={p.nome} loading="lazy" /> : (
                 <>
                   {p.sigla ? <b>{p.sigla}</b> : <b className="so-nome">{p.nome}</b>}

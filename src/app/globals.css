@@ -752,3 +752,10 @@ main > section.band.depoimentos, main > section.band.numeros { padding-top: clam
 @media (max-width: 900px) { .objetivos-arco li .modulo { margin-left: -56px; width: 30px; height: 30px; } }
 .nf-fio { opacity: .3; }
 @media (max-width: 1100px) { .nf-fio { opacity: .16; width: 110vw; right: -40vw; } }
+/* frase de apresentação e logos */
+.bio-frase { padding-block: clamp(44px, 6vw, 88px); }
+.bio-frase p { margin: 0; max-width: 28ch; font-size: clamp(28px, 4.2vw, 62px); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+@media (min-width: 900px) { .bio-frase p { max-width: 26ch; } }
+.bio-frase mark.realce { background: none; color: inherit; box-shadow: none; text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .12em; text-decoration-color: var(--ouro); }
+.parc.com-logo { background: #fdfbfb; padding: 14px 18px; min-height: 124px; }
+.parc.com-logo img { max-height: 84px; width: auto; }

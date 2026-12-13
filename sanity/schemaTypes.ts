@@ -212,6 +212,7 @@ const institucional = defineType({
     { ...T("heroTitulo", "Título principal (parte em branco)"), group: "home" },
     { ...T("heroDestaque", "Título principal (parte em ouro)"), group: "home" },
     { ...T("heroTexto", "Texto de abertura", DICA), group: "home" },
+    { ...T("bioFrase", "Frase de apresentação (faixa vermelha e bio)", DICA), group: "home" },
     { ...T("racaTitulo", "Título da seção sobre raça"), group: "home" },
     { ...T("racaTexto", "Texto da seção sobre raça", DICA), group: "home" },
     { ...defineField({ name: "racaDadoValor", title: "Dado em destaque (número)", type: "string" }), group: "home" },

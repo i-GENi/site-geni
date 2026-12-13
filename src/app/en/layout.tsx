@@ -4,7 +4,7 @@ import "../globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.institutogeni.org.br"),
   title: { default: "Instituto GENi — Gênero e Interseccionalidades", template: "%s · Instituto GENi" },
-  description: "An organisation led by Black women placing gender and race at the centre of public policy.",
+  description: "We connect governments and women's movements to transform public policy with racial justice, social participation and territorial leadership.",
   icons: { icon: "/marca/simbolo-vermelho.svg" },
   openGraph: { siteName: "Instituto GENi", locale: "en", type: "website" },
 };

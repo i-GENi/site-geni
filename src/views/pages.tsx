@@ -87,6 +87,12 @@ export async function Inicio({ lang }: { lang: Lang }) {
         </div>
       </section>
 
+      <section className="band vermelho bio-frase">
+        <div className="wrap">
+          <p><Realce texto={L(inst.bioFrase, lang)} /></p>
+        </div>
+      </section>
+
       <NovaFase inst={inst} lang={lang} equipe={team.equipe} />
 
       <section className="band papel">
