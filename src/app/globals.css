@@ -750,3 +750,5 @@ main > section.band.depoimentos, main > section.band.numeros { padding-top: clam
 @media (max-width: 900px) { .pl-foto { max-width: 300px; } }
 @media (max-width: 760px) { .diag-v .d-no { font-size: 28px; } .diag-v .d-rot.pequeno { font-size: 16px; } .diag-v .d-sub { font-size: 16px; } }
 @media (max-width: 900px) { .objetivos-arco li .modulo { margin-left: -56px; width: 30px; height: 30px; } }
+.nf-fio { opacity: .3; }
+@media (max-width: 1100px) { .nf-fio { opacity: .16; width: 110vw; right: -40vw; } }
