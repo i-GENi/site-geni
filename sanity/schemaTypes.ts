@@ -300,6 +300,19 @@ const institucional = defineType({
     { ...T("metodoTexto", "Texto do método"), group: "como" },
     { ...T("reguaTexto", "Régua de Maturidade"), group: "como" },
     { ...defineField({ name: "reguaEixos", title: "Dimensões da Régua", type: "array", of: [defineArrayMember({ type: "textoBilingue" })] }), group: "como" },
+    { ...T("apostaTitulo", "A aposta: título"), group: "como" },
+    { ...T("apostaTexto", "A aposta: frase central"), group: "como" },
+    { ...lista("compromissos", "A aposta: três compromissos", "compromisso", [
+      defineField({ name: "titulo", title: "Título", type: "textoBilingue" }),
+      defineField({ name: "texto", title: "Texto", type: "textoBilingue" }),
+    ], { title: "titulo.pt", subtitle: "texto.pt" }), group: "como" },
+    { ...T("instrumentosTitulo", "Instrumentos: título"), group: "como" },
+    { ...T("instrumentosTexto", "Instrumentos: texto de apoio"), group: "como" },
+    { ...lista("instrumentos", "Planos e políticas desenvolvidos com apoio do GENi", "instrumento", [
+      defineField({ name: "ano", title: "Ano", type: "string" }),
+      defineField({ name: "titulo", title: "Nome do plano ou política", type: "textoBilingue" }),
+      defineField({ name: "texto", title: "Descrição curta", type: "textoBilingue" }),
+    ], { title: "titulo.pt", subtitle: "ano" }), group: "como" },
     { ...lista("porQue", "Por que política pública", "porqueItem", [
       defineField({ name: "titulo", title: "Título", type: "textoBilingue" }),
       defineField({ name: "texto", title: "Texto", type: "textoBilingue" }),

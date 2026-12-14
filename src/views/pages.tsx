@@ -316,6 +316,38 @@ export async function ComoAtuamos({ lang }: { lang: Lang }) {
         </div>
       </section>
       <section className="band">
+        <div className="wrap">
+          <h2 className="h2">{L(inst.apostaTitulo, lang)}</h2>
+          <p className="aposta-frase"><Realce texto={L(inst.apostaTexto, lang)} /></p>
+          <div className="compromissos">
+            {inst.compromissos.map((e, i) => (
+              <article key={i}>
+                <Modulo {...pecas[(i + 1) % pecas.length]} />
+                <h3 className="h3">{L(e.titulo, lang)}</h3>
+                <p>{L(e.texto, lang)}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="band papel">
+        <div className="wrap">
+          <h2 className="h2">{L(inst.instrumentosTitulo, lang)}</h2>
+          <p className="lead">{L(inst.instrumentosTexto, lang)}</p>
+          <ol className="instrumentos">
+            {inst.instrumentos.map((x, i) => (
+              <li key={i}>
+                <span className="ano">{x.ano}</span>
+                <div>
+                  <h3 className="h3">{L(x.titulo, lang)}</h3>
+                  <p>{L(x.texto, lang)}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="band">
         <div className="wrap duas metodo">
           <div>
             <h2 className="h2">{L(inst.metodoTitulo, lang)}</h2>

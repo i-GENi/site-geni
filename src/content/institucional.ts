@@ -42,6 +42,12 @@ export type Institucional = {
   numeros: Numero[];
   porQue: Eixo[];
   reguaEixos: T[];
+  apostaTitulo: T;
+  apostaTexto: T;
+  compromissos: Eixo[];
+  instrumentosTitulo: T;
+  instrumentosTexto: T;
+  instrumentos: Passo[];
   depoimentos: Depoimento[];
   agenda: Agenda[];
   naMidia: Midia[];
@@ -199,6 +205,47 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     { titulo: { pt: "Por dentro do Estado", en: "From inside the State" }, texto: { pt: "Menos de 10% dos municípios brasileiros têm organismos de políticas para mulheres formalizados (IBGE, Munic 2024). Por isso fortalecemos quem implementa: processos, instrumentos e equipes.", en: "Fewer than 10% of Brazilian municipalities have formal women's policy bodies (IBGE, Munic 2024). So we strengthen those who implement: processes, tools and teams." } },
     { titulo: { pt: "É no território", en: "It happens in the territory" }, texto: { pt: "É no território que os direitos se concretizam, ou se negam. Enquanto boa parte do terceiro setor olha para o nível federal, nós investimos em estados e municípios.", en: "Rights are made real, or denied, in the territory. While much of the third sector looks to the federal level, we invest in states and municipalities." } },
     { titulo: { pt: "Não é qualquer política", en: "Not just any policy" }, texto: { pt: "Políticas que ignoram raça, gênero, classe, deficiência, território e sexualidade não alcançam quem mais precisa. As respostas mais potentes surgem quando o Estado constrói com quem está na linha de frente.", en: "Policies that ignore race, gender, class, disability, territory and sexuality miss those who need them most. The strongest responses emerge when the State builds with those on the front line." } },
+  ],
+  apostaTitulo: { pt: "A aposta do GENi", en: "GENi's bet" },
+  apostaTexto: {
+    pt: "Políticas públicas justas e efetivas para todas as mulheres nascem do encontro entre *Estado, sociedade civil e território*. Trabalhar com apenas um deles reproduz parte do problema que queremos enfrentar.",
+    en: "Fair and effective public policies for all women are born from the meeting of *the State, civil society and the territories*. Working with only one of them reproduces part of the problem we set out to confront.",
+  },
+  compromissos: [
+    {
+      titulo: { pt: "Não escolher entre governos e movimentos", en: "Not choosing between governments and movements" },
+      texto: {
+        pt: "Trabalhamos ao mesmo tempo com gestoras públicas e lideranças da sociedade civil, e criamos os espaços onde essas duas agendas se encontram.",
+        en: "We work at the same time with public managers and civil society leaders, and create the spaces where the two agendas meet.",
+      },
+    },
+    {
+      titulo: { pt: "O território é protagonista, não destinatário", en: "The territory is a protagonist, not a recipient" },
+      texto: {
+        pt: "As mulheres dos territórios dão às políticas a inteligência situada de que elas precisam para funcionar. Escutar não é uma etapa do método: é fonte de saber.",
+        en: "Women in the territories give policies the situated intelligence they need to work. Listening is not a step in the method: it is a source of knowledge.",
+      },
+    },
+    {
+      titulo: { pt: "Conhecimento em movimento", en: "Knowledge in motion" },
+      texto: {
+        pt: "Diagnósticos, pesquisas e materiais só valem o esforço se circularem entre governos e movimentos.",
+        en: "Assessments, research and materials are only worth the effort if they circulate between governments and movements.",
+      },
+    },
+  ],
+  instrumentosTitulo: { pt: "O que já virou política", en: "What has already become policy" },
+  instrumentosTexto: {
+    pt: "Planos, políticas e instrumentos desenvolvidos com apoio do GENi junto a governos estaduais.",
+    en: "Plans, policies and instruments developed with GENi's support alongside state governments.",
+  },
+  instrumentos: [
+    { ano: "2024", titulo: { pt: "Fórum Estadual de Políticas para Mulheres de Alagoas", en: "Alagoas State Forum on Women's Policies" }, texto: { pt: "Instituído por portaria no Diário Oficial, com regimento interno e posse, reúne as gestoras dos organismos de políticas para mulheres do estado.", en: "Established by ordinance in the Official Gazette, with internal rules and an inaugural ceremony, it brings together the managers of the state's women's policy bodies." } },
+    { ano: "2025", titulo: { pt: "Plano Estadual de Políticas para Mulheres de Alagoas", en: "Alagoas State Plan for Women's Policies" }, texto: { pt: "Publicado por decreto, depois de escutas com mulheres ciganas, de terreiro, indígenas e quilombolas.", en: "Published by decree, after listening sessions with Romani, terreiro, Indigenous and quilombola women." } },
+    { ano: "2025", titulo: { pt: "Plano de Metas de Enfrentamento aos Feminicídios em Alagoas (2025–2035)", en: "Alagoas Femicide Reduction Goals Plan (2025–2035)" }, texto: { pt: "Plano decenal publicado por portaria no Diário Oficial.", en: "Ten-year plan published by ordinance in the Official Gazette." } },
+    { ano: "2025", titulo: { pt: "Política Estadual Alagoas Lilás", en: "Alagoas Lilás State Policy" }, texto: { pt: "Política estadual de enfrentamento à violência doméstica e familiar contra as mulheres, instituída por decreto.", en: "State policy against domestic and family violence against women, established by decree." } },
+    { ano: "2026", titulo: { pt: "Plano Estadual de Políticas para Mulheres de Sergipe (2026–2036)", en: "Sergipe State Plan for Women's Policies (2026–2036)" }, texto: { pt: "Plano decenal construído com escuta de mulheres indígenas, ciganas, quilombolas, pescadoras, marisqueiras, mangabeiras e mulheres com deficiência.", en: "Ten-year plan built by listening to Indigenous, Romani and quilombola women, fisherwomen, shellfish and mangaba gatherers, and women with disabilities." } },
+    { ano: "2026", titulo: { pt: "Nota Técnica nº 001/2026 do Tribunal de Contas do Rio Grande do Norte", en: "Technical Note 001/2026, Rio Grande do Norte Court of Auditors" }, texto: { pt: "Orienta os municípios potiguares sobre a importância e as etapas para criar organismos de políticas para mulheres.", en: "Guides municipalities in Rio Grande do Norte on why and how to create women's policy bodies." } },
   ],
   reguaEixos: [
     { pt: "Resiliência institucional", en: "Institutional resilience" },
