@@ -62,8 +62,8 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
   heroTitulo: { pt: "Gênero e raça no centro", en: "Gender and race at the centre" },
   heroDestaque: { pt: "das políticas públicas", en: "of public policy" },
   heroTexto: {
-    pt: "Somos uma organização dirigida por mulheres negras. Trabalhamos por dentro do Estado para que a política para mulheres chegue e para que governos deixem de reproduzir o racismo e o sexismo que deveriam enfrentar.",
-    en: "We are an organisation led by Black women. We work inside government so that policies for women reach them, and so that the State stops reproducing the racism and sexism it is meant to confront.",
+    pt: "Somos uma organização dirigida por mulheres negras. Trabalhamos com governos para que as políticas públicas cheguem às mulheres e para que o Estado assuma seu papel no enfrentamento ao racismo e ao sexismo.",
+    en: "We are an organisation led by Black women. We work with governments so that public policies reach women, and so that the State takes up its role in confronting racism and sexism.",
   },
   bioFrase: {
     pt: "Conectamos *governos e movimentos de mulheres* para transformar políticas públicas com *justiça racial*, participação social e protagonismo territorial.",
