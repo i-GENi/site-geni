@@ -147,7 +147,7 @@ export function Topo({ lang, path }: { lang: Lang; path: string }) {
       <a className="skip" href="#conteudo">{t("pular", lang)}</a>
       <div className="wrap">
         <Link href={href(lang, "/")} className="marca" aria-label="Instituto GENi — início">
-          <img src="/marca/logo-branca.svg" alt="Instituto GENi — Gênero e Interseccionalidades" width={110} height={60} style={{ height: 52, width: "auto" }} />
+          <img src="/marca/simbolo-branco.svg" alt="Instituto GENi" width={56} height={46} style={{ height: 46, width: "auto" }} />
         </Link>
         <nav className="nav" aria-label={lang === "en" ? "Main" : "Principal"}>
           {links}
