@@ -8,7 +8,8 @@ import { t, href, ROTAS, ASSUNTOS } from "@/content/ui";
 import type { Institucional } from "@/content/institucional";
 import { Topo, Rodape, Faixa, Foto, Texto, CardProjeto, CardNoticia, CardPesquisa, Vazio, Modulo, LinhaViva, type Cor } from "@/components/ui";
 import { FiltroProjetos, FormContato } from "@/components/client";
-import { Realce, DiagramaArticulacao, DiagramaObjetivos, Regua, NovaFase, Numeros, Depoimentos, EquipeLarga, LinhaDoTempo, Parcerias, NaMidia, AgendaLista } from "@/components/marca";
+import { ContaAte } from "@/components/movimento";
+import { Realce, FraseViva, FaixaParceiras, DepoimentosHome, DiagramaArticulacao, DiagramaObjetivos, Regua, NovaFase, Numeros, Depoimentos, EquipeLarga, LinhaDoTempo, Parcerias, NaMidia, AgendaLista } from "@/components/marca";
 
 /* ---------- moldura ---------- */
 
@@ -50,7 +51,7 @@ function Pecas({ itens }: { itens: { valor: string; rotulo: string }[] }) {
           <div className={`peca ${p.forma} ${p.cor}`} key={i}>
             <div className="peca-forma">
               <Modulo forma={p.forma} cor={p.cor} linhas={false} />
-              <b>{it.valor}</b>
+              <b><ContaAte valor={it.valor} /></b>
             </div>
             {it.rotulo && <span>{it.rotulo}</span>}
           </div>
@@ -69,101 +70,110 @@ export async function Inicio({ lang }: { lang: Lang }) {
   return (
     <Shell lang={lang} path="/">
       <Faixa tipo="fina" />
-      <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <h1 className="display">
-              {L(inst.heroTitulo, lang)} <span className="ouro-txt" style={{ display: "block" }}>{L(inst.heroDestaque, lang)}</span>
-            </h1>
-            <p className="lead"><Realce texto={L(inst.heroTexto, lang)} /></p>
-            <div className="btns">
-              <Link className="btn ouro" href={href(lang, ROTAS.comoAtuamos)}>{t("conhecaTrabalho", lang)}</Link>
-              <Link className="btn contorno" href={href(lang, ROTAS.contato)}>{t("faleConosco", lang)}</Link>
+      <div className="home">
+        <section className="hero">
+          <div className="wrap hero-grid">
+            <div>
+              <h1 className="display">
+                {L(inst.heroTitulo, lang)} <span className="ouro-txt" style={{ display: "block" }}>{L(inst.heroDestaque, lang)}</span>
+              </h1>
+              <p className="lead"><Realce texto={L(inst.heroTexto, lang)} /></p>
+              <div className="btns">
+                <Link className="btn ouro" href={href(lang, ROTAS.comoAtuamos)}>{t("conhecaTrabalho", lang)}</Link>
+                <Link className="btn contorno" href={href(lang, ROTAS.contato)}>{t("faleConosco", lang)}</Link>
+              </div>
             </div>
-          </div>
-          <div className="hero-arte" aria-hidden="true">
-            <LinhaViva />
-          </div>
-        </div>
-      </section>
-
-      <section className="band vermelho bio-frase">
-        <div className="wrap">
-          <p><Realce texto={L(inst.bioFrase, lang)} /></p>
-        </div>
-      </section>
-
-      <NovaFase inst={inst} lang={lang} equipe={team.equipe} />
-
-      <section className="band papel">
-        <div className="wrap dado">
-          <div>
-            <h2 className="h2">{L(inst.racaTitulo, lang)}</h2>
-            <p className="lead"><Realce texto={L(inst.racaTexto, lang)} /></p>
-          </div>
-          <div className="dado-caixa">
-            <div className="num">{inst.racaDadoValor}</div>
-            <p className="leg">{L(inst.racaDadoLegenda, lang)}</p>
-            <p className="fonte">{L(inst.racaDadoFonte, lang)}</p>
-          </div>
-        </div>
-      </section>
-
-      <Numeros inst={inst} lang={lang} Pecas={Pecas} />
-
-      <section className="band">
-        <div className="wrap">
-          <div className="sec-top">
-            <h2 className="h2">{t("comoAtuamos", lang)}</h2>
-            <Link className="mais" href={href(lang, ROTAS.comoAtuamos)}>{t("verTodos", lang)}</Link>
-          </div>
-          <Eixos inst={inst} lang={lang} />
-        </div>
-      </section>
-
-      <section className="band tight">
-        <div className="wrap">
-          <div className="sec-top">
-            <h2 className="h2">{t("projetos", lang)}</h2>
-            <Link className="mais" href={href(lang, ROTAS.projetos)}>{t("verTodos", lang)}</Link>
-          </div>
-          <div className="grade">
-            {projetos.slice(0, 3).map((p) => <CardProjeto key={p._id} p={p} lang={lang} cats={cats} />)}
-          </div>
-        </div>
-      </section>
-
-      <Depoimentos inst={inst} lang={lang} />
-
-      {posts.length > 0 && (
-        <section className="band">
-          <div className="wrap">
-            <div className="sec-top">
-              <h2 className="h2">{t("ultimasNoticias", lang)}</h2>
-              <Link className="mais" href={href(lang, ROTAS.noticias)}>{t("verTodas", lang)}</Link>
-            </div>
-            <div className="trilho">
-              {posts.slice(0, 12).map((p) => <CardNoticia key={p._id} p={p} lang={lang} />)}
+            <div className="hero-arte" aria-hidden="true">
+              <LinhaViva />
             </div>
           </div>
         </section>
-      )}
 
-      {pesquisas.length > 0 && (
-        <section className="band tight">
+        <section className="band papel bio-frase">
           <div className="wrap">
-            <div className="sec-top">
-              <h2 className="h2">{t("publicacoes", lang)}</h2>
-              <Link className="mais" href={href(lang, ROTAS.pesquisa)}>{t("verTodas", lang)}</Link>
+            <p className="frase-viva"><FraseViva texto={L(inst.bioFrase, lang)} /></p>
+          </div>
+        </section>
+
+        <NovaFase inst={inst} lang={lang} equipe={team.equipe} />
+
+        <section className="band papel dado-sec">
+          <div className="wrap dado">
+            <div>
+              <h2 className="h2">{L(inst.racaTitulo, lang)}</h2>
+              <p className="lead"><Realce texto={L(inst.racaTexto, lang)} /></p>
             </div>
-            <div className="pesq">
-              {pesquisas.slice(0, 4).map((r) => <CardPesquisa key={r._id} r={r} lang={lang} />)}
+            <div className="dado-caixa">
+              <div className="num"><ContaAte valor={inst.racaDadoValor} /></div>
+              <p className="leg">{L(inst.racaDadoLegenda, lang)}</p>
+              <p className="fonte">{L(inst.racaDadoFonte, lang)}</p>
             </div>
           </div>
         </section>
-      )}
 
-      <Chamada lang={lang} inst={inst} />
+        <Numeros inst={inst} lang={lang} Pecas={Pecas} />
+
+        <FaixaParceiras inst={inst} lang={lang} />
+
+        <section className="band diag-band home-como">
+          <div className="wrap">
+            <div className="diag-top">
+              <h2 className="h2">{t("articulacao", lang)}</h2>
+              <p className="lead">{t("articulacaoLead", lang)}</p>
+            </div>
+            <DiagramaArticulacao lang={lang} />
+            <div className="sec-top" style={{ marginTop: "clamp(32px, 5vw, 64px)", marginBottom: 24 }}>
+              <h3 className="h3" style={{ margin: 0 }}>{t("comoAtuamos", lang)}</h3>
+              <Link className="mais" href={href(lang, ROTAS.comoAtuamos)}>{t("verTodos", lang)}</Link>
+            </div>
+            <Eixos inst={inst} lang={lang} />
+          </div>
+        </section>
+
+        <section className="band papel">
+          <div className="wrap">
+            <div className="sec-top">
+              <h2 className="h2">{t("projetos", lang)}</h2>
+              <Link className="mais" href={href(lang, ROTAS.projetos)}>{t("verTodos", lang)}</Link>
+            </div>
+            <div className="grade">
+              {projetos.slice(0, 3).map((p) => <CardProjeto key={p._id} p={p} lang={lang} cats={cats} />)}
+            </div>
+          </div>
+        </section>
+
+        <DepoimentosHome inst={inst} lang={lang} />
+
+        {posts.length > 0 && (
+          <section className="band papel">
+            <div className="wrap">
+              <div className="sec-top">
+                <h2 className="h2">{t("ultimasNoticias", lang)}</h2>
+                <Link className="mais" href={href(lang, ROTAS.noticias)}>{t("verTodas", lang)}</Link>
+              </div>
+              <div className="trilho">
+                {posts.slice(0, 12).map((p) => <CardNoticia key={p._id} p={p} lang={lang} />)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {pesquisas.length > 0 && (
+          <section className="band">
+            <div className="wrap">
+              <div className="sec-top">
+                <h2 className="h2">{t("publicacoes", lang)}</h2>
+                <Link className="mais" href={href(lang, ROTAS.pesquisa)}>{t("verTodas", lang)}</Link>
+              </div>
+              <div className="pesq">
+                {pesquisas.slice(0, 4).map((r) => <CardPesquisa key={r._id} r={r} lang={lang} />)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <Chamada lang={lang} inst={inst} />
+      </div>
     </Shell>
   );
 }

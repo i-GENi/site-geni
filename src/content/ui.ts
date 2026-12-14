@@ -25,6 +25,7 @@ const UI = {
   depoimentos: { pt: "O que dizem as parceiras", en: "What our partners say" },
   articulacao: { pt: "Onde o GENi atua", en: "Where GENi works" },
   articulacaoLead: { pt: "Políticas públicas efetivas nascem do encontro entre Estado e sociedade civil. Nosso papel é provocar esse encontro e sustentá-lo.", en: "Effective public policy is born where the State and civil society meet. Our role is to make that meeting happen and keep it going." },
+  caminhamosCom: { pt: "Quem caminha com a gente", en: "Who walks with us" },
   porQue: { pt: "Por que política pública", en: "Why public policy" },
   reguaDimensoes: { pt: "As sete dimensões analisadas", en: "The seven dimensions assessed" },
   naMidia: { pt: "GENi na mídia", en: "GENi in the media" },

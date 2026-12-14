@@ -6,6 +6,7 @@ import type { Institucional, T } from "@/content/institucional";
 import { FRASES_EM_DESTAQUE, EQUIPE_EXTRA, LOGOS_PARCEIROS } from "@/content/extras";
 import { t, href, ROTAS } from "@/content/ui";
 import { Modulo, LinhaViva, Foto, type Cor } from "@/components/ui";
+import { ContaAte, DepoimentosGira } from "@/components/movimento";
 
 const L = (v: T, lang: Lang) => (lang === "en" ? v.en || v.pt : v.pt);
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -23,6 +24,20 @@ export function Realce({ texto }: { texto: string }) {
     partes = texto.split(re).map((p) => ({ t: p, m: achadas.includes(p) }));
   }
   return <>{partes.map((p, i) => (p.m ? <mark className="realce" key={i}>{p.t}</mark> : p.t))}</>;
+}
+
+/* Frase em que cada palavra "acende" conforme a página sobe (onde o navegador permite). */
+export function FraseViva({ texto }: { texto: string }) {
+  let partes: { t: string; m: boolean }[];
+  if (texto.includes("*")) {
+    partes = texto.split(/\*([^*]+)\*/g).map((p, i) => ({ t: p, m: i % 2 === 1 }));
+  } else {
+    const achadas = FRASES_EM_DESTAQUE.filter((f) => texto.includes(f));
+    partes = achadas.length ? texto.split(new RegExp(`(${achadas.map(esc).join("|")})`, "g")).map((p) => ({ t: p, m: achadas.includes(p) })) : [{ t: texto, m: false }];
+  }
+  let n = 0;
+  const palavras = (s: string) => s.split(/(\s+)/).map((w, k) => (/^\s+$/.test(w) || !w ? w : <span className="pal" style={{ ["--i" as string]: n++ }} key={k}>{w}</span>));
+  return <>{partes.map((p, i) => (p.m ? <mark className="realce" key={i}>{palavras(p.t)}</mark> : <span key={i}>{palavras(p.t)}</span>))}</>;
 }
 
 /* ---------- diagrama: Estado ⟷ GENi ⟷ movimentos ---------- */
@@ -215,7 +230,7 @@ export function Numeros({ inst, lang, Pecas }: { inst: Institucional; lang: Lang
         {Pecas({ itens: inst.numerosPrincipais.map((n) => ({ valor: n.valor, rotulo: L(n.rotulo, lang) })) })}
         <ul className="numeros-mais">
           {inst.numeros.map((n, i) => (
-            <li key={i}><b>{n.valor}</b><span>{L(n.rotulo, lang)}</span></li>
+            <li key={i}><b><ContaAte valor={n.valor} /></b><span>{L(n.rotulo, lang)}</span></li>
           ))}
         </ul>
         <p className="fonte-nota">{t("fonteRelatorio", lang)}</p>
@@ -362,5 +377,47 @@ export function AgendaLista({ inst, lang }: { inst: Institucional; lang: Lang })
         </li>
       ))}
     </ol>
+  );
+}
+
+
+/* ---------- faixa de parceiras que corre devagar ---------- */
+
+export function FaixaParceiras({ inst, lang }: { inst: Institucional; lang: Lang }) {
+  const itens = inst.parcerias
+    .flatMap((g) => g.itens)
+    .map((p) => ({ nome: p.nome, src: imageUrl(p.logo as any, 300) || (LOGOS_PARCEIROS[p.nome] ? `/parceiros/${LOGOS_PARCEIROS[p.nome]}.png` : null) }))
+    .filter((x) => x.src);
+  if (itens.length < 4) return null;
+  const fila = (copia: boolean) => (
+    <ul aria-hidden={copia || undefined}>
+      {itens.map((x, i) => <li key={i}><img src={x.src as string} alt={copia ? "" : x.nome} loading="lazy" decoding="async" /></li>)}
+    </ul>
+  );
+  return (
+    <section className="band tight papel parc-faixa" aria-label={t("caminhamosCom", lang)}>
+      <div className="wrap"><h2 className="h3 parc-rot">{t("caminhamosCom", lang)}</h2></div>
+      <div className="parc-carrossel">
+        <div className="parc-trilha">{fila(false)}{fila(true)}</div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- depoimentos em destaque (um por vez) ---------- */
+
+export function DepoimentosHome({ inst, lang }: { inst: Institucional; lang: Lang }) {
+  if (!inst.depoimentos.length) return null;
+  const itens = inst.depoimentos.map((d) => ({ texto: L(d.texto, lang), nome: d.nome, cargo: L(d.cargo, lang) }));
+  return (
+    <section className="band depoimentos depo-home" aria-labelledby="depo-t">
+      <div className="wrap depo-home-grid">
+        <div className="depo-home-rot">
+          <Modulo forma="arco" cor="vermelho" className="depo-home-mod" />
+          <h2 className="h2" id="depo-t">{t("depoimentos", lang)}</h2>
+        </div>
+        <DepoimentosGira itens={itens} />
+      </div>
+    </section>
   );
 }

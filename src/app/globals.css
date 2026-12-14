@@ -776,3 +776,109 @@ main > section.band.depoimentos, main > section.band.numeros { padding-top: clam
 .instrumentos .h3 { margin: 0 0 6px; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.25; }
 .instrumentos p { margin: 0; color: var(--tinta); line-height: 1.5; font-size: 16px; }
 @media (max-width: 900px) { .compromissos { grid-template-columns: 1fr; } .instrumentos { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   INÍCIO EM MOVIMENTO
+   As seções são folhas em arco que sobem umas sobre as outras;
+   o eco do arco repete o módulo ∩ da marca e se desenha ao entrar.
+   ========================================================= */
+.home { --arco: clamp(40px, 7vw, 110px); position: relative; }
+.home > .hero { padding-bottom: calc(var(--arco) + 20px); }
+
+.home > section:not(.hero) {
+  position: relative;
+  background: var(--claro);
+  border-radius: 50% 50% 0 0 / var(--arco) var(--arco) 0 0;
+  margin-top: calc(var(--arco) * -1);
+  padding-top: calc(var(--arco) + clamp(12px, 2.4vw, 36px));
+  padding-bottom: calc(var(--arco) + clamp(8px, 1.6vw, 24px));
+  --eco: rgba(221, 14, 14, .55);
+}
+.home > section.papel { background: var(--claro-2); }
+.home > section.nova-fase, .home > section.assinatura { background: var(--preto); }
+.home > section:not(.hero) > .wrap { position: relative; z-index: 1; }
+.home > section.bio-frase { padding-bottom: calc(var(--arco) + clamp(16px, 2.4vw, 32px)); }
+
+/* eco do arco: um fio que acompanha a curva da folha, 12px para dentro */
+.home > section:not(.hero)::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none;
+  left: 1.4%; right: 1.4%; top: 12px; height: calc(var(--arco) - 8px);
+  border: 2px solid var(--eco); border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.home > section:nth-child(4n+2) { --eco: rgba(240, 169, 0, .85); }
+.home > section:nth-child(4n+3) { --eco: rgba(230, 68, 25, .6); }
+.home > section:nth-child(4n+4) { --eco: rgba(61, 130, 128, .7); }
+.home > section.nova-fase, .home > section.assinatura { --eco: rgba(240, 169, 0, .8); }
+.home > section.assinatura .faixa-borda:first-child { display: none; }
+.home > section.assinatura .assinatura-grid { padding-top: 0; }
+
+/* a frase da marca é o centro da segunda folha */
+.home .bio-frase p { max-width: 30ch; }
+
+/* o dado da folha de baixo sobe e atravessa a emenda com a seção escura */
+.home .dado-sec .dado-caixa { position: relative; z-index: 3; translate: 0 calc(var(--arco) * -1 - 70px); box-shadow: 0 30px 60px -30px rgba(21, 18, 19, .35); }
+@media (max-width: 860px) { .home .dado-sec .dado-caixa { translate: none; } }
+
+/* números: tabulares para não tremer enquanto contam */
+.conta { font-variant-numeric: tabular-nums; }
+
+/* faixa de parceiras */
+.parc-faixa { overflow: clip; }
+.parc-rot { margin: 0 0 22px; color: var(--verm-escuro); font-weight: 800; }
+.parc-carrossel { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.parc-trilha { display: flex; width: max-content; animation: corre 90s linear infinite; }
+.parc-carrossel:hover .parc-trilha { animation-play-state: paused; }
+.parc-trilha ul { display: flex; gap: 16px; margin: 0; padding: 4px 8px; list-style: none; }
+.parc-trilha li { flex: none; width: 176px; height: 88px; display: grid; place-items: center; padding: 14px 20px; background: #fff; border: 1px solid var(--borda); border-radius: 36px 12px 12px 12px; }
+.parc-trilha img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; mix-blend-mode: multiply; }
+@keyframes corre { to { transform: translateX(-50%); } }
+
+/* depoimentos: um por vez, em tamanho de manchete */
+.home .depo-home { background: var(--claro); }
+.depo-home-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.depo-home-mod { width: clamp(56px, 6vw, 84px); height: auto; aspect-ratio: 1; margin-bottom: 20px; }
+.gira-palco { display: grid; }
+.gira-item { grid-area: 1 / 1; margin: 0; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .8s ease, transform .8s ease, visibility 0s linear .8s; }
+.gira-item[data-ativo="true"] { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.gira-item blockquote { margin: 0; font-size: clamp(22px, 2.9vw, 40px); line-height: 1.2; font-weight: 700; letter-spacing: -.015em; color: var(--preto); text-wrap: balance; }
+.gira-item figcaption { display: flex; flex-direction: column; gap: 2px; margin-top: 26px; }
+.gira-item figcaption b { color: var(--preto); font-size: 18px; }
+.gira-item figcaption span { color: #6b6366; line-height: 1.4; }
+.gira-pontos { display: flex; gap: 10px; margin-top: 30px; }
+.gira-pontos button { width: 44px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: var(--borda); cursor: pointer; transition: background .3s, width .3s; }
+.gira-pontos button[aria-current="true"] { background: var(--vermelho); width: 68px; }
+.gira-pontos button:focus-visible { outline: 3px solid var(--preto); outline-offset: 3px; }
+@media (max-width: 860px) { .depo-home-grid { grid-template-columns: 1fr; } }
+
+/* diagrama dentro da home */
+.home-como .diag-top { margin-bottom: clamp(20px, 3vw, 40px); }
+
+/* ---- movimento guiado pela rolagem (onde o navegador permite) ---- */
+@supports (animation-timeline: view()) {
+  /* o eco se abre do centro para as bordas */
+  .home > section:not(.hero)::before { animation: eco linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+  @keyframes eco { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+
+  /* a frase acende palavra por palavra, enquanto sobe pela metade de baixo da tela */
+  .frase-viva { view-timeline: --frase block; }
+  .frase-viva .pal { animation: acende linear both; animation-timeline: --frase; animation-range: cover calc(var(--i) * 1.7%) cover calc(var(--i) * 1.7% + 20%); }
+  @keyframes acende { from { opacity: .16; } to { opacity: 1; } }
+
+  /* as peças dos números sobem do chão, uma depois da outra */
+  .home .pecas .peca { animation: sobe linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  .home .pecas .peca:nth-child(2) { animation-range: entry 6% entry 76%; }
+  .home .pecas .peca:nth-child(3) { animation-range: entry 12% entry 82%; }
+  .home .pecas .peca:nth-child(4) { animation-range: entry 18% entry 88%; }
+  /* o traço do herói se afasta devagar enquanto a página sobe */
+  .home .hero-arte { animation: afasta linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  @keyframes afasta { to { transform: translateY(-70px) rotate(5deg); opacity: .55; } }
+  /* os fios das seções escuras e dos números derivam com a rolagem */
+  .home .nf-fio, .home .num-fio { animation: deriva linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  @keyframes deriva { from { transform: translateY(50px) rotate(-4deg); } to { transform: translateY(-50px) rotate(4deg); } }
+  @keyframes sobe { from { opacity: 0; transform: translateY(56px); } to { opacity: 1; transform: none; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .parc-trilha { animation: none; }
+  .parc-carrossel { overflow-x: auto; }
+}
