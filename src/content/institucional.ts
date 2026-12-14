@@ -187,11 +187,11 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
   numerosPrincipais: [
     { valor: "+8 mi", rotulo: { pt: "de mulheres e meninas impactadas pelas políticas públicas desenvolvidas pelos estados parceiros", en: "women and girls impacted by public policies developed by partner states" } },
     { valor: "5", rotulo: { pt: "estados brasileiros com presença consolidada", en: "Brazilian states with a consolidated presence" } },
-    { valor: "260", rotulo: { pt: "municípios diretamente impactados pelo trabalho do GENi", en: "municipalities directly impacted by GENi's work" } },
+    { valor: "238", rotulo: { pt: "municípios diretamente impactados pelo trabalho do GENi", en: "municipalities directly impacted by GENi's work" } },
     { valor: "+1.500", rotulo: { pt: "pessoas capacitadas", en: "people trained" } },
   ],
   numeros: [
-    { valor: "131", rotulo: { pt: "mulheres de organizações da sociedade civil capacitadas", en: "women from civil society organisations trained" } },
+    { valor: "151", rotulo: { pt: "mulheres de organizações da sociedade civil capacitadas", en: "women from civil society organisations trained" } },
     { valor: "24", rotulo: { pt: "formações e oficinas realizadas", en: "trainings and workshops held" } },
     { valor: "252", rotulo: { pt: "horas de formação ofertadas", en: "hours of training delivered" } },
     { valor: "+30", rotulo: { pt: "produtos técnicos e materiais formativos", en: "technical products and training materials" } },
@@ -202,7 +202,7 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
   ],
   porQue: [
     { titulo: { pt: "O Estado tem escala", en: "The State has scale" }, texto: { pt: "Só o Estado tem poder, capilaridade e recursos para garantir direitos em grande escala. Os estados onde atuamos somam mais de 8 milhões de mulheres e meninas.", en: "Only the State has the power, reach and resources to guarantee rights at scale. The states where we work are home to more than 8 million women and girls." } },
-    { titulo: { pt: "Por dentro do Estado", en: "From inside the State" }, texto: { pt: "Menos de 10% dos municípios brasileiros têm organismos de políticas para mulheres formalizados (IBGE, Munic 2024). Por isso fortalecemos quem implementa: processos, instrumentos e equipes.", en: "Fewer than 10% of Brazilian municipalities have formal women's policy bodies (IBGE, Munic 2024). So we strengthen those who implement: processes, tools and teams." } },
+    { titulo: { pt: "Por dentro do Estado", en: "From inside the State" }, texto: { pt: "Só 31,3% dos municípios brasileiros têm algum órgão de políticas para mulheres, e só 14,4% deles como secretaria exclusiva (IBGE, Munic 2023). Por isso fortalecemos quem implementa: processos, instrumentos e equipes.", en: "Only 31.3% of Brazilian municipalities have any women's policy body, and only 14.4% of those as an exclusive secretariat (IBGE, Munic 2023). So we strengthen those who implement: processes, tools and teams." } },
     { titulo: { pt: "É no território", en: "It happens in the territory" }, texto: { pt: "É no território que os direitos se concretizam, ou se negam. Enquanto boa parte do terceiro setor olha para o nível federal, nós investimos em estados e municípios.", en: "Rights are made real, or denied, in the territory. While much of the third sector looks to the federal level, we invest in states and municipalities." } },
     { titulo: { pt: "Não é qualquer política", en: "Not just any policy" }, texto: { pt: "Políticas que ignoram raça, gênero, classe, deficiência, território e sexualidade não alcançam quem mais precisa. As respostas mais potentes surgem quando o Estado constrói com quem está na linha de frente.", en: "Policies that ignore race, gender, class, disability, territory and sexuality miss those who need them most. The strongest responses emerge when the State builds with those on the front line." } },
   ],
