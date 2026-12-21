@@ -8,6 +8,7 @@ const UI = {
   projetos: { pt: "Projetos", en: "Projects" },
   noticias: { pt: "Notícias", en: "News" },
   pesquisa: { pt: "Pesquisa & Conhecimento", en: "Research & Knowledge" },
+  transparencia: { pt: "Transparência", en: "Transparency" },
   contato: { pt: "Contato", en: "Contact" },
   apoie: { pt: "Apoie", en: "Support us" },
   menu: { pt: "Menu", en: "Menu" },
@@ -61,6 +62,18 @@ const UI = {
   email: { pt: "E-mail", en: "Email" },
   semConteudo: { pt: "Nada publicado aqui ainda.", en: "Nothing published here yet." },
   naoEncontrado: { pt: "Página não encontrada", en: "Page not found" },
+  tpEmendas: { pt: "Emendas parlamentares", en: "Parliamentary amendments" },
+  tpParcerias: { pt: "Parcerias com a administração pública", en: "Partnerships with public administration" },
+  tpDocumentos: { pt: "Documentos institucionais", en: "Institutional documents" },
+  tpDiretoria: { pt: "Diretoria", en: "Board of directors" },
+  tpContato: { pt: "Contato", en: "Contact" },
+  tpAtualizado: { pt: "Última atualização", en: "Last updated" },
+  tpAssinatura: { pt: "Assinatura", en: "Signed" },
+  tpObjeto: { pt: "Objeto", en: "Purpose" },
+  tpVigencia: { pt: "Vigência", en: "Term" },
+  tpRecursos: { pt: "Recursos", en: "Funds" },
+  tpIntegra: { pt: "Ver o instrumento", en: "View the agreement" },
+  tpAbrir: { pt: "Abrir documento", en: "Open document" },
 } as const;
 
 export type UIKey = keyof typeof UI;
@@ -82,6 +95,7 @@ export const ROTAS = {
   projetos: "/projetos",
   noticias: "/noticias",
   pesquisa: "/pesquisa-e-conhecimento",
+  transparencia: "/transparencia",
   contato: "/contato",
   apoie: "/apoie",
 } as const;

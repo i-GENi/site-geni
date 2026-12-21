@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   getInstitucional, getProjects, getProject, getPosts, getPost, getResearch, getTeam, getCategories,
-  pick, formatDate, blocksText, hasText, type Lang, type Block,
+  pick, formatDate, fileUrl, blocksText, hasText, type Lang, type Block,
 } from "@/lib/data";
 import { t, href, ROTAS, ASSUNTOS } from "@/content/ui";
 import type { Institucional } from "@/content/institucional";
@@ -604,6 +604,115 @@ export async function Apoie({ lang }: { lang: Lang }) {
         <div className="wrap duas">
           <Canais inst={inst} lang={lang} />
           <div className="arte-modulos" aria-hidden="true"><img src="/marca/grafismo-modulos.svg" alt="" /></div>
+        </div>
+      </section>
+    </Shell>
+  );
+}
+
+/* ---------- transparência ---------- */
+
+// Datas "AAAA-MM-DD" viram texto por extenso sem sofrer deslocamento de fuso.
+const dataExtenso = (iso: string, lang: Lang) =>
+  new Date(`${iso}T12:00:00-03:00`).toLocaleDateString(lang === "en" ? "en-GB" : "pt-BR", {
+    day: "numeric", month: "long", year: "numeric", timeZone: "America/Sao_Paulo",
+  });
+
+export async function Transparencia({ lang }: { lang: Lang }) {
+  const inst = await getInstitucional();
+  const docs = inst.transpDocumentos.map((d) => ({ ...d, link: d.url?.trim() || fileUrl(d.arquivo) || "" }));
+  const destaques = docs.filter((d) => d.capaUrl && d.link);
+  const demais = docs.filter((d) => !(d.capaUrl && d.link));
+  const formas: { forma: "arco" | "u" | "canto"; cor: Cor }[] = [
+    { forma: "arco", cor: "vermelho" }, { forma: "canto", cor: "ouro" },
+  ];
+  return (
+    <Shell lang={lang} path={ROTAS.transparencia}>
+      <Faixa tipo="fina" />
+      <Cabecalho titulo={t("transparencia", lang)} lead={<span className="lead-longo">{L(inst.transpIntro, lang)}</span>} />
+
+      <section className="band tight transp-sec">
+        <div className="wrap transp">
+          <h2 className="h3">{t("tpEmendas", lang)}</h2>
+          <p className="transp-texto">{L(inst.transpEmendas, lang)}</p>
+        </div>
+      </section>
+
+      <section className="band tight papel transp-sec">
+        <div className="wrap transp">
+          <h2 className="h3">{t("tpParcerias", lang)}</h2>
+          <div>
+            <p className="transp-texto">{L(inst.transpParceriasIntro, lang)}</p>
+            <div className="acordos">
+              {inst.transpParcerias.map((a, i) => (
+                <article className="acordo" key={i}>
+                  <h3 className="h3">{a.orgao}</h3>
+                  <p className="instr">{L(a.instrumento, lang)}</p>
+                  <dl>
+                    {a.assinatura && (<><dt>{t("tpAssinatura", lang)}</dt><dd>{dataExtenso(a.assinatura, lang)}</dd></>)}
+                    <dt>{t("tpObjeto", lang)}</dt><dd>{L(a.objeto, lang)}</dd>
+                    <dt>{t("tpVigencia", lang)}</dt><dd>{L(a.vigencia, lang)}</dd>
+                    <dt>{t("tpRecursos", lang)}</dt><dd>{L(a.recursos, lang)}</dd>
+                  </dl>
+                  {a.url && <a className="btn contorno" href={a.url.replace(/\s+/g, "")} target="_blank" rel="noopener noreferrer">{t("tpIntegra", lang)}</a>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="band tight transp-sec">
+        <div className="wrap transp">
+          <h2 className="h3">{t("tpDocumentos", lang)}</h2>
+          <div>
+            {destaques.map((d, i) => (
+              <article className="doc-destaque" key={i}>
+                <img src={d.capaUrl} alt="" loading="lazy" width={180} />
+                <div>
+                  <h3 className="h3">{L(d.titulo, lang)}</h3>
+                  {d.descricao && <p>{L(d.descricao, lang)}</p>}
+                  {d.detalhe && <p className="muted">{L(d.detalhe, lang)}</p>}
+                  <a className="btn ouro" href={d.link} target="_blank" rel="noopener noreferrer">{t("tpAbrir", lang)}</a>
+                </div>
+              </article>
+            ))}
+            <ul className="docs-lista">
+              {demais.map((d, i) => (
+                <li key={i}>
+                  <span>{L(d.titulo, lang)}</span>
+                  {d.link
+                    ? <a className="btn contorno" href={d.link} target="_blank" rel="noopener noreferrer">{t("tpAbrir", lang)}</a>
+                    : <span className="pilula">{t("emBreve", lang)}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band tight papel transp-sec">
+        <div className="wrap transp">
+          <h2 className="h3">{t("tpDiretoria", lang)}</h2>
+          <ul className="diretoria">
+            {inst.transpDiretoria.map((d, i) => (
+              <li key={i}>
+                <Modulo {...formas[i % formas.length]} />
+                <b>{d.nome}</b>
+                <span>{L(d.cargo, lang)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band tight transp-sec">
+        <div className="wrap transp">
+          <h2 className="h3">{t("tpContato", lang)}</h2>
+          <div>
+            <p className="transp-texto"><a href={`mailto:${inst.transpContato}`}>{inst.transpContato}</a></p>
+            <p className="muted transp-data">{t("tpAtualizado", lang)}: {dataExtenso(inst.transpAtualizadoEm, lang)}</p>
+          </div>
         </div>
       </section>
     </Shell>

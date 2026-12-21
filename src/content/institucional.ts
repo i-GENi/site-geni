@@ -12,6 +12,9 @@ export type Agenda = { quando: string; titulo: string; local: string; texto: T }
 export type Midia = { data: string; titulo: string; veiculo: string; url: string };
 export type Parceiro = { nome: string; sigla?: string; url?: string; logo?: { asset?: { _ref: string } } };
 export type GrupoParceiros = { grupo: T; itens: Parceiro[] };
+export type ParceriaPublica = { orgao: string; instrumento: T; assinatura?: string; objeto: T; vigencia: T; recursos: T; url?: string };
+export type Documento = { titulo: T; descricao?: T; detalhe?: T; url?: string; arquivo?: { asset?: { _ref: string } }; capaUrl?: string };
+export type Dirigente = { nome: string; cargo: T };
 
 export type Institucional = {
   heroTitulo: T;
@@ -52,6 +55,14 @@ export type Institucional = {
   agenda: Agenda[];
   naMidia: Midia[];
   parcerias: GrupoParceiros[];
+  transpIntro: T;
+  transpEmendas: T;
+  transpParceriasIntro: T;
+  transpParcerias: ParceriaPublica[];
+  transpDocumentos: Documento[];
+  transpDiretoria: Dirigente[];
+  transpContato: string;
+  transpAtualizadoEm: string;
   email: string;
   whatsapp: string;
   instagram: string;
@@ -314,6 +325,81 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
       { nome: "CARE" }, { nome: "Agence Française de Développement", sigla: "AFD" },
     ] },
   ],
+  transpIntro: {
+    pt: "O Instituto GENi – Gênero e Interseccionalidades (CNPJ 52.442.564/0001-88), organização da sociedade civil sem fins lucrativos com sede em São Paulo (SP), publica nesta página as informações sobre recursos públicos e parcerias com a administração pública. Fazemos isso em cumprimento ao art. 11 da Lei nº 13.019/2014 (Marco Regulatório das Organizações da Sociedade Civil) e à decisão do Supremo Tribunal Federal na ADPF 854, que trata da transparência das emendas parlamentares.",
+    en: "Instituto GENi – Gênero e Interseccionalidades (CNPJ 52.442.564/0001-88) is a non-profit civil society organisation based in São Paulo, Brazil. On this page it publishes information on public funds and on its partnerships with public administration, in line with article 11 of Law No. 13.019/2014 (the Regulatory Framework for Civil Society Organisations) and with the Federal Supreme Court ruling in ADPF 854, on the transparency of parliamentary amendments.",
+  },
+  transpEmendas: {
+    pt: "Desde a sua fundação, em outubro de 2023, o Instituto GENi não recebeu recursos de emendas parlamentares. Quando receber, publicará aqui, para cada instrumento: o número da emenda e o parlamentar autor; o valor da emenda; o valor global do projeto; o número e o objeto do termo de fomento; o nome do projeto; e a íntegra do termo de fomento.",
+    en: "Since its founding in October 2023, Instituto GENi has not received any funds from parliamentary amendments. If it does, it will publish here, for each instrument: the amendment number and the legislator who proposed it; the amendment amount; the project's total budget; the number and purpose of the fomento agreement (termo de fomento); the project name; and the full text of the agreement.",
+  },
+  transpParceriasIntro: {
+    pt: "Entre 2024 e 2025, o GENi celebrou acordos de cooperação técnica com quatro secretarias estaduais de políticas para as mulheres. É o instrumento da Lei nº 13.019/2014 para parcerias sem transferência de recursos: em nenhum dos quatro a administração pública repassou recursos financeiros ou materiais ao GENi, e por isso nenhuma equipe é remunerada com recursos dessas parcerias. O GENi não celebrou termos de fomento nem termos de colaboração.",
+    en: "Between 2024 and 2025, GENi signed technical cooperation agreements with four state secretariats for women's policies. This is the instrument Law No. 13.019/2014 provides for partnerships that involve no transfer of funds: under none of the four did the public administration pass financial or material resources to GENi, so no staff are paid with funds from these partnerships. GENi has not signed any termos de fomento or termos de colaboração.",
+  },
+  transpParcerias: [
+    {
+      orgao: "Secretaria de Estado das Mulheres do Piauí (SEMPI)",
+      instrumento: { pt: "Acordo de Cooperação Técnica nº 13/2025 · Processo SEI 00201.000410/2025-51", en: "Technical Cooperation Agreement No. 13/2025 · SEI case 00201.000410/2025-51" },
+      assinatura: "2025-06-20",
+      objeto: {
+        pt: "Implementação da formação Fortalece Elas: Políticas Públicas para Equidade de Gênero nos Municípios, que fortalece os organismos municipais de políticas para as mulheres por meio da formação técnica e política de suas lideranças.",
+        en: "Delivery of the Fortalece Elas training, Public Policies for Gender Equity in Municipalities, which strengthens municipal women's policy bodies through technical and political training of their leaders.",
+      },
+      vigencia: { pt: "5 meses, a contar da assinatura do extrato.", en: "5 months from signature of the extract." },
+      recursos: { pt: "Sem transferência de recursos financeiros ou materiais. Valor total: R$ 0,00.", en: "No transfer of financial or material resources. Total amount: R$ 0.00." },
+    },
+    {
+      orgao: "Secretaria de Estado das Mulheres, da Juventude, da Igualdade Racial e dos Direitos Humanos do Rio Grande do Norte (SEMJIDH)",
+      instrumento: { pt: "Acordo de Cooperação", en: "Cooperation Agreement" },
+      assinatura: "2024-11-27",
+      objeto: {
+        pt: "Implementação do projeto Rio Grande do Norte por Elas, para fortalecer técnica e politicamente a atuação integrada e intersetorial da Secretaria na articulação, no desenho e na implementação de políticas públicas para as mulheres do estado.",
+        en: "Delivery of the Rio Grande do Norte por Elas project, to strengthen the Secretariat's integrated, cross-sector work, technically and politically, in articulating, designing and implementing public policies for women in the state.",
+      },
+      vigencia: { pt: "1 ano, a contar da assinatura do extrato.", en: "1 year from signature of the extract." },
+      recursos: { pt: "Sem transferência de recursos financeiros ou materiais. Valor total: R$ 0,00.", en: "No transfer of financial or material resources. Total amount: R$ 0.00." },
+    },
+    {
+      orgao: "Secretaria de Estado de Políticas para as Mulheres de Sergipe (SPM-SE)",
+      instrumento: { pt: "Acordo de Cooperação", en: "Cooperation Agreement" },
+      assinatura: "2024-09-17",
+      objeto: {
+        pt: "Implementação do projeto Sergipe por Elas, para fortalecer técnica e politicamente a atuação integrada e intersetorial da Secretaria na articulação, no desenho e na implementação de políticas públicas para as mulheres do estado.",
+        en: "Delivery of the Sergipe por Elas project, to strengthen the Secretariat's integrated, cross-sector work, technically and politically, in articulating, designing and implementing public policies for women in the state.",
+      },
+      vigencia: { pt: "1 ano, a contar da assinatura do extrato.", en: "1 year from signature of the extract." },
+      recursos: { pt: "Sem transferência de recursos financeiros ou materiais. Valor total: R$ 0,00.", en: "No transfer of financial or material resources. Total amount: R$ 0.00." },
+    },
+    {
+      orgao: "Secretaria de Estado da Mulher e dos Direitos Humanos de Alagoas (SEMUDH)",
+      instrumento: { pt: "Acordo de Cooperação nº 03/2024", en: "Cooperation Agreement No. 03/2024" },
+      objeto: {
+        pt: "Implementação do projeto Alagoas por Elas, para fortalecer técnica e politicamente a atuação integrada e intersetorial da Secretaria na articulação, no desenho e na implementação de políticas públicas para as mulheres do estado.",
+        en: "Delivery of the Alagoas por Elas project, to strengthen the Secretariat's integrated, cross-sector work, technically and politically, in articulating, designing and implementing public policies for women in the state.",
+      },
+      vigencia: { pt: "12 meses, a contar da publicação do extrato no Diário Oficial do Estado.", en: "12 months from publication of the extract in the State Official Gazette." },
+      recursos: { pt: "Sem transferência de recursos financeiros ou materiais. Valor total: R$ 0,00.", en: "No transfer of financial or material resources. Total amount: R$ 0.00." },
+    },
+  ],
+  transpDocumentos: [
+    {
+      titulo: { pt: "Relatório de Atividades 2024–2025: 2 anos de GENi", en: "Activity Report 2024–2025: 2 years of GENi" },
+      descricao: { pt: "Territórios, impacto em números, projetos e parcerias dos dois primeiros anos do GENi.", en: "Territories, impact in numbers, projects and partnerships from GENi's first two years." },
+      detalhe: { pt: "PDF · 45 páginas · 14,6 MB", en: "PDF · 45 pages · 14.6 MB" },
+      url: "/docs/Relatorio-de-Atividades-GENi-2024-2025.pdf",
+      capaUrl: "/docs/relatorio-2024-2025-capa.jpg",
+    },
+    { titulo: { pt: "Estatuto social", en: "Articles of association" } },
+    { titulo: { pt: "Ata de eleição e posse da diretoria vigente", en: "Minutes of election and inauguration of the current board" } },
+    { titulo: { pt: "Certidões de regularidade fiscal", en: "Tax compliance certificates" } },
+  ],
+  transpDiretoria: [
+    { nome: "Carla Rosário", cargo: { pt: "Diretora Programática", en: "Programme Director" } },
+    { nome: "Ana Luísa Machado", cargo: { pt: "Diretora Institucional", en: "Institutional Director" } },
+  ],
+  transpContato: "carla@igeni.org.br",
+  transpAtualizadoEm: "2026-12-21",
   email: "equipe@igeni.org.br",
   whatsapp: "",
   instagram: "https://www.instagram.com/institutogeni",

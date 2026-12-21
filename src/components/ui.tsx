@@ -126,6 +126,7 @@ const NAV: [UIKey, string][] = [
   ["projetos", ROTAS.projetos],
   ["noticias", ROTAS.noticias],
   ["pesquisa", ROTAS.pesquisa],
+  ["transparencia", ROTAS.transparencia],
   ["contato", ROTAS.contato],
 ];
 

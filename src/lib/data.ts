@@ -155,6 +155,14 @@ export function imageUrl(img: SanityImage, w = 1200): string | null {
   return `https://cdn.sanity.io/images/${PROJECT_ID}/${DATASET}/${file}?w=${w}&auto=format&fit=max`;
 }
 
+// Converte a referência de um arquivo enviado ao Sanity (PDF etc.) em URL do CDN.
+// Ex.: file-abc123-pdf  ->  https://cdn.sanity.io/files/<proj>/<ds>/abc123.pdf
+export function fileUrl(f: { asset?: { _ref?: string } } | undefined): string | null {
+  const ref = f?.asset?._ref;
+  const m = ref?.match(/^file-([a-zA-Z0-9]+)-(\w+)$/);
+  return m ? `https://cdn.sanity.io/files/${PROJECT_ID}/${DATASET}/${m[1]}.${m[2]}` : null;
+}
+
 export function blocksText(blocks: Block[] | undefined, max = 220) {
   const t = (blocks || [])
     .filter((b) => b._type === "block")
