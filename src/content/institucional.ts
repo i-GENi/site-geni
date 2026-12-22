@@ -409,8 +409,18 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
       detalhe: { pt: "PDF · 20 páginas · 0,7 MB", en: "PDF · 20 pages · 0.7 MB" },
       url: "/docs/Estatuto-Social-GENi-2026.pdf",
     },
-    { titulo: { pt: "Ata de eleição e posse da diretoria vigente", en: "Minutes of election and inauguration of the current board" } },
-    { titulo: { pt: "Certidões de regularidade fiscal", en: "Tax compliance certificates" } },
+    {
+      titulo: { pt: "Ata de assembleia e termo de posse da diretoria vigente", en: "Assembly minutes and inauguration of the current board" },
+      descricao: { pt: "Extrato do documento registrado: ata da Assembleia Geral Extraordinária de 15 de julho de 2026, com lista de presença, quadro-resumo da diretoria (mandato até 13 de setembro de 2029) e termo de posse. Registrada em 16 de outubro de 2026 (nº 64.396). RG, CPF e endereços residenciais foram ocultados.", en: "Extract of the registered document: minutes of the Extraordinary General Assembly of 15 July 2026, with attendance list, summary of the board (term until 13 September 2029) and inauguration record. Registered on 16 October 2026 (No. 64.396). ID numbers, taxpayer numbers and home addresses have been redacted." },
+      detalhe: { pt: "PDF · 9 páginas · 2,1 MB", en: "PDF · 9 pages · 2.1 MB" },
+      url: "/docs/Ata-AGE-2026-07-15-GENi-extrato.pdf",
+    },
+    {
+      titulo: { pt: "Certidão negativa de débitos federais (RFB e PGFN)", en: "Federal tax clearance certificate (RFB and PGFN)" },
+      descricao: { pt: "Emitida em 21 de dezembro de 2026, válida até 19 de junho de 2027. A autenticidade pode ser conferida em rfb.gov.br ou pgfn.gov.br, pelo código D46A.3A68.64D4.8AE5.", en: "Issued on 21 December 2026, valid until 19 June 2027. Authenticity can be checked at rfb.gov.br or pgfn.gov.br using code D46A.3A68.64D4.8AE5." },
+      detalhe: { pt: "PDF · 1 página", en: "PDF · 1 page" },
+      url: "/docs/Certidao-Negativa-Debitos-Federais-GENi-2026-12-21.pdf",
+    },
   ],
   transpDiretoria: [
     { nome: "Ana Luísa Machado de Castro", cargo: { pt: "Diretora Executiva · mandato até 13 de setembro de 2029", en: "Executive Director · term until 13 September 2029" } },
