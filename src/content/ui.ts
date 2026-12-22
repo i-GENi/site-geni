@@ -72,6 +72,7 @@ const UI = {
   tpObjeto: { pt: "Objeto", en: "Purpose" },
   tpVigencia: { pt: "Vigência", en: "Term" },
   tpRecursos: { pt: "Recursos", en: "Funds" },
+  tpSituacao: { pt: "Situação", en: "Status" },
   tpIntegra: { pt: "Ver o instrumento", en: "View the agreement" },
   tpAbrir: { pt: "Abrir documento", en: "Open document" },
 } as const;

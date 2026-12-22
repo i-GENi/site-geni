@@ -340,6 +340,7 @@ const institucional = defineType({
       defineField({ name: "objeto", title: "Objeto", type: "textoBilingue" }),
       defineField({ name: "vigencia", title: "Vigência", type: "textoBilingue" }),
       defineField({ name: "recursos", title: "Valor total e valores liberados", type: "textoBilingue" }),
+      defineField({ name: "situacao", title: "Situação (ex.: em vigor, encerrado, em renovação)", type: "textoBilingue" }),
       defineField({ name: "url", title: "Link do instrumento ou do extrato no Diário Oficial (opcional)", type: "url" }),
     ], { title: "orgao", subtitle: "instrumento.pt" }), group: "transparencia" },
     { ...lista("transpDocumentos", "Transparência: documentos institucionais", "documento", [

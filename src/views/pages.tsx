@@ -653,6 +653,7 @@ export async function Transparencia({ lang }: { lang: Lang }) {
                     <dt>{t("tpObjeto", lang)}</dt><dd>{L(a.objeto, lang)}</dd>
                     <dt>{t("tpVigencia", lang)}</dt><dd>{L(a.vigencia, lang)}</dd>
                     <dt>{t("tpRecursos", lang)}</dt><dd>{L(a.recursos, lang)}</dd>
+                    {a.situacao && (<><dt>{t("tpSituacao", lang)}</dt><dd>{L(a.situacao, lang)}</dd></>)}
                   </dl>
                   {a.url && <a className="btn contorno" href={a.url.replace(/\s+/g, "")} target="_blank" rel="noopener noreferrer">{t("tpIntegra", lang)}</a>}
                 </article>
@@ -680,7 +681,11 @@ export async function Transparencia({ lang }: { lang: Lang }) {
             <ul className="docs-lista">
               {demais.map((d, i) => (
                 <li key={i}>
-                  <span>{L(d.titulo, lang)}</span>
+                  <div className="doc-info">
+                    <span>{L(d.titulo, lang)}</span>
+                    {d.descricao && <small>{L(d.descricao, lang)}</small>}
+                    {d.detalhe && <small>{L(d.detalhe, lang)}</small>}
+                  </div>
                   {d.link
                     ? <a className="btn contorno" href={d.link} target="_blank" rel="noopener noreferrer">{t("tpAbrir", lang)}</a>
                     : <span className="pilula">{t("emBreve", lang)}</span>}
