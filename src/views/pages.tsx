@@ -651,8 +651,8 @@ export async function Transparencia({ lang }: { lang: Lang }) {
                   <dl>
                     {a.assinatura && (<><dt>{t("tpAssinatura", lang)}</dt><dd>{dataExtenso(a.assinatura, lang)}</dd></>)}
                     <dt>{t("tpObjeto", lang)}</dt><dd>{L(a.objeto, lang)}</dd>
-                    <dt>{t("tpVigencia", lang)}</dt><dd>{L(a.vigencia, lang)}</dd>
-                    <dt>{t("tpRecursos", lang)}</dt><dd>{L(a.recursos, lang)}</dd>
+                    {a.vigencia && (<><dt>{t("tpVigencia", lang)}</dt><dd>{L(a.vigencia, lang)}</dd></>)}
+                    {a.recursos && (<><dt>{t("tpRecursos", lang)}</dt><dd>{L(a.recursos, lang)}</dd></>)}
                     {a.situacao && (<><dt>{t("tpSituacao", lang)}</dt><dd>{L(a.situacao, lang)}</dd></>)}
                   </dl>
                   {a.url && <a className="btn contorno" href={a.url.replace(/\s+/g, "")} target="_blank" rel="noopener noreferrer">{t("tpIntegra", lang)}</a>}

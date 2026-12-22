@@ -12,7 +12,7 @@ export type Agenda = { quando: string; titulo: string; local: string; texto: T }
 export type Midia = { data: string; titulo: string; veiculo: string; url: string };
 export type Parceiro = { nome: string; sigla?: string; url?: string; logo?: { asset?: { _ref: string } } };
 export type GrupoParceiros = { grupo: T; itens: Parceiro[] };
-export type ParceriaPublica = { orgao: string; instrumento: T; assinatura?: string; objeto: T; vigencia: T; recursos: T; situacao?: T; url?: string };
+export type ParceriaPublica = { orgao: string; instrumento: T; assinatura?: string; objeto: T; vigencia?: T; recursos?: T; situacao?: T; url?: string };
 export type Documento = { titulo: T; descricao?: T; detalhe?: T; url?: string; arquivo?: { asset?: { _ref: string } }; capaUrl?: string };
 export type Dirigente = { nome: string; cargo: T };
 
@@ -389,12 +389,10 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
       orgao: "Secretaria de Estado da Mulher e da Diversidade Humana da Paraíba (SEMDH)",
       instrumento: { pt: "Acordo de Cooperação Técnica", en: "Technical Cooperation Agreement" },
       objeto: {
-        pt: "Ações executadas em apoio à Secretaria: Paraíba por Elas e Fortalece Elas PB (2025). Objeto formal do instrumento em atualização.",
-        en: "Work delivered in support of the Secretariat: Paraíba por Elas and Fortalece Elas PB (2025). Formal purpose of the agreement being updated.",
+        pt: "Ações: Paraíba por Elas e Fortalece Elas PB (2025).",
+        en: "Work delivered: Paraíba por Elas and Fortalece Elas PB (2025).",
       },
-      vigencia: { pt: "Em atualização.", en: "Being updated." },
-      recursos: { pt: "Sem transferência de recursos financeiros ou materiais, conforme informado pela diretoria. Valores em atualização com o instrumento.", en: "No transfer of financial or material resources, as reported by the board. Figures being updated against the agreement." },
-      situacao: { pt: "Em atualização.", en: "Being updated." },
+      recursos: { pt: "Sem transferência de recursos financeiros ou materiais.", en: "No transfer of financial or material resources." },
     },
   ],
   transpDocumentos: [
@@ -415,8 +413,8 @@ export const INSTITUCIONAL_PADRAO: Institucional = {
     { titulo: { pt: "Certidões de regularidade fiscal", en: "Tax compliance certificates" } },
   ],
   transpDiretoria: [
-    { nome: "Carla Rosário", cargo: { pt: "Diretora Programática", en: "Programme Director" } },
-    { nome: "Ana Luísa Machado", cargo: { pt: "Diretora Institucional", en: "Institutional Director" } },
+    { nome: "Ana Luísa Machado de Castro", cargo: { pt: "Diretora Executiva · mandato até 13 de setembro de 2029", en: "Executive Director · term until 13 September 2029" } },
+    { nome: "Carla Beatriz Rosário dos Santos", cargo: { pt: "Tesoureira · mandato até 13 de setembro de 2029", en: "Treasurer · term until 13 September 2029" } },
   ],
   transpContato: "equipe@igeni.org.br",
   transpAtualizadoEm: "2026-12-22",
